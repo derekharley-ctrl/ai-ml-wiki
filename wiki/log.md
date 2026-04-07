@@ -5,6 +5,53 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-04-07] lint | Full wiki health check and gap-filling (69 → 76 pages)
+
+**Type:** lint
+**Pages created:** [[Fine-Tuning]], [[Proximal Policy Optimization (PPO)]], [[Reward Model]], [[Embeddings]], [[InstructGPT]], [[Reasoning Models]], [[deepseek-r1-2025]]
+**Pages upgraded (stub → draft/current):** [[Ashish Vaswani]], [[Noam Shazeer]], [[Neel Nanda]], [[AI Winters]], [[SWE-bench]], [[Sparse Activation]], [[Hybrid Architectures]]
+**Pages updated:** [[index]], [[kamath-llms-deep-dive-2024]] (RAG wikilink fix)
+**Issues found and fixed:**
+- Created 5 missing pages with multiple broken wikilinks: Fine-Tuning (11 refs), PPO (3+ refs), Reward Model (3 refs), Embeddings (3 refs), InstructGPT (5 refs)
+- Created [[Reasoning Models]] concept page + [[deepseek-r1-2025]] paper page from arXiv:2501.12948 + o1 system card
+- Upgraded [[Hybrid Architectures]] stub to draft using Mamba-1 (arXiv:2312.00752), Mamba-2/SSD (arXiv:2405.21060), Jamba (arXiv:2403.19887), and Zamba (arXiv:2405.16712). Key correction: Qwen3 and Kimi K2 are pure Transformer MoE models — NOT hybrid SSM architectures, contrary to the earlier stub's assumption
+- Upgraded all three people stubs to current: Vaswani (co-founded Essential AI), Shazeer (MQA + SwiGLU + Character.AI → Google), Nanda (TransformerLens + grokking + Google DeepMind)
+- Expanded [[AI Winters]] stub to full draft: ALPAC 1966, Minsky-Papert 1969, Lighthill 1973, expert systems bust 1987, DARPA SCI, deep learning triumvirate
+- Expanded [[SWE-bench]] stub to draft: methodology, Verified subset, scaffolding sensitivity, 2025 performance landscape
+- Expanded [[Sparse Activation]] stub to current: all forms (MoE, sparse attention, ReLU sparsity), load balancing techniques, historical development
+- Fixed [[RAG]] → [[Retrieval-Augmented Generation]] in kamath-llms-deep-dive-2024.md (1 occurrence)
+- Verified all benchmark pages already link to [[Statistical Evaluation]]; LoRA/QLoRA already link to [[Fine-Tuning]]
+**Notes:** Source sweep at session start showed no new posts since 2026-04-07 on any ongoing sources. Wiki grew from 69 to 76 pages. Remaining critical gaps: Google Brain stub, Mistral AI stub, GPT-OSS 20B stub, Google Brain. The "Benchmarks Overview" broken wikilink (11 refs) is a structural gap — no hub page exists for benchmark methodology; Statistical Evaluation partially fills this role but is not a hub. Consider creating a [[Benchmarks Overview]] page in a future session.
+
+---
+
+## [2026-04-07] ingest | Reasoning Models — DeepSeek-R1 (arXiv:2501.12948) + OpenAI o1
+
+**Type:** ingest
+**Sources fetched:**
+- `deepseek-r1-2025` — arXiv:2501.12948, Nature vol. 645 (2025). DeepSeek-AI. Full paper including GRPO algorithm, four-stage training pipeline, all benchmark tables, distilled model results, and "aha moment" documentation.
+- `openai-o1-2024` — OpenAI blog "Learning to Reason with LLMs" (Sept 2024). o1's training approach, benchmark results, dual scaling (train-time + test-time compute). Note: technical details intentionally limited by OpenAI; architecture and RL algorithm undisclosed.
+**Pages created:** [[Reasoning Models]], [[deepseek-r1-2025]]
+**Pages updated:** [[index]]
+**Notes:** Wiki grows from 69 to 71 pages. Key findings: (1) DeepSeek-R1-Zero demonstrates that reasoning (self-reflection, backtracking, strategy revision) emerges from pure outcome-reward RL with no supervised CoT data — the "aha moment" is not trained in, it is discovered. (2) DeepSeek-R1 matches or exceeds o1-1217 on AIME 2024 (79.8% vs. 79.2%), MATH-500 (97.3% vs. 96.4%), LiveCodeBench (65.9% vs. 63.4%); trails on GPQA Diamond (71.5% vs. 75.7%) and SimpleQA (30.1% vs. 47.0%). (3) Distillation is remarkably efficient: R1-Distill-Qwen-7B (7B params) outperforms QwQ-32B-Preview (32B params) on AIME. (4) GRPO eliminates the critic model from PPO, reducing compute overhead while producing competitive results. (5) The full open release of weights and training recipe makes this the first reproducible frontier reasoning model — a significant democratization event. (6) OpenAI's o1 hides the CoT; DeepSeek-R1 exposes `<think>` blocks — an alignment-relevant design difference.
+
+---
+
+## [2026-04-07] upgrade | Hybrid Architectures — stub → draft
+
+**Type:** fetch + upgrade
+**Sources fetched:**
+- `gu-mamba-2023` — arXiv:2312.00752. Mamba-1: Linear-Time Sequence Modeling with Selective State Spaces. Gu & Dao (2023).
+- `dao-mamba2-ssd-2024` — arXiv:2405.21060. Transformers are SSMs: Structured State Space Duality. Dao & Gu (2024).
+- `lieber-jamba-2024` — arXiv:2403.19887. Jamba: A Hybrid Transformer-Mamba Language Model. AI21 Labs (2024).
+- `glorioso-zamba-2024` — arXiv:2405.16712. Zamba: A Compact 7B SSM Hybrid Model. Zyphra (2024).
+- `qwen-qwen3-blog-2025` — qwenlm.github.io/blog/qwen3. Qwen3: Think Deeper, Act Faster. Qwen Team (April 2025).
+- `kimi-k2-2025` — arXiv:2507.20534. Kimi K2: Open Agentic Intelligence. Kimi Team (2025).
+**Pages updated:** [[Hybrid Architectures]], [[index]]
+**Notes:** Upgraded stub to `status: draft`. Key corrections and additions: (1) The stub incorrectly listed Qwen3 and Kimi K2 as hybrid SSM/attention models — both are pure Transformer MoE architectures. Added explicit terminology note clarifying this. Qwen3 uses GQA in standard Transformer blocks; Kimi K2 (1T params, 32B active, 128K context) uses MLA with the MuonClip optimizer, not SSM layers. (2) Added full detail sections on Jamba (256K context, 3× lower KV cache vs pure Transformer, Mamba+Attention+MoE interleaving), Zamba (7B, single shared attention module — a distinctive minimalist approach), and Mamba-2/SSD (theoretical unification showing SSMs and linear attention are related through semiseparable matrices). (3) Added comparison table across 6 models. (4) Expanded open questions to 6 specific unresolved problems.
+
+---
+
 ## [2026-04-07] ingest | HumanEval and Codex — Chen et al. (2021) + extensions
 
 **Type:** ingest

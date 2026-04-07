@@ -5,7 +5,7 @@ tags: [textbook, llm, fine-tuning, alignment, multimodal, rag, deployment]
 created: 2026-04-07
 updated: 2026-04-07
 sources: [kamath-llms-deep-dive-2024]
-related: [[Transformer Architecture]], [[Fine-Tuning]], [[RLHF]], [[RAG]], [[Multimodal Models]]
+related: [[Transformer Architecture]], [[Fine-Tuning]], [[RLHF]], [[Retrieval-Augmented Generation]], [[Multimodal Models]]
 status: stub
 ---
 
@@ -36,7 +36,7 @@ Textbook by Kamath, Keenan, Somers, and Sorenson. Comprehensive treatment of LLM
 
 - [[Transformer Architecture]] — covered in pre-training chapters
 - [[RLHF]] — alignment chapter
-- [[RAG]] — applications chapter
+- [[Retrieval-Augmented Generation]] — applications chapter
 - [[Fine-Tuning]] — dedicated chapter with parameter-efficient methods
 
 ## Sources
