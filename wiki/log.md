@@ -5,6 +5,80 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-04-07] ingest | HumanEval and Codex — Chen et al. (2021) + extensions
+
+**Type:** ingest
+**Sources fetched:**
+- `chen-codex-2021` — arXiv:2107.03374, NeurIPS 2021. Codex: GPT-3 fine-tuned on GitHub Python; introduced HumanEval benchmark and unbiased pass@k estimator.
+- `liu-evalplus-2023` — arXiv:2305.01210, NeurIPS 2023. EvalPlus / HumanEval+; 80× more tests; revealed 19–29% score inflation and 18 defects in original benchmark.
+- `zheng-humaneval-x-2023` — arXiv:2303.17568, KDD 2023. HumanEval-X; 164 problems × 5 languages (Python, C++, Java, JS, Go).
+**Pages created:** [[HumanEval]], [[Codex]], [[chen-codex-2021]]
+**Pages updated:** [[index]]
+**Notes:** Wiki grows from 66 to 69 pages. Key findings: (1) GPT-3 175B scores 0% on HumanEval — general language modeling does not transfer to code; Codex-12B (fine-tuned) scores 28.8% pass@1. (2) Fine-tuning is ~20× more parameter-efficient than scale for code tasks (GPT-J 6B ≈ Codex-300M). (3) EvalPlus exposes a 7–9 pp inflation in all published HumanEval scores; 11% of original benchmark problems contain defects. (4) Original HumanEval is saturated at frontier scale (~96% for o1); HumanEval+ (~89%) has more headroom. (5) The alignment gap — syntactically correct but semantically wrong completions — grows with model size; an underappreciated failure mode.
+
+---
+
+## [2026-04-07] fetch | Mechanistic Interpretability — four foundational sources
+
+**Type:** fetch (content retrieved for wiki writing)
+**Sources fetched:**
+- `olah-zoom-in-2020` — Distill, Mar 2020. "Zoom In: An Introduction to Circuits." Founding document; three claims; curve detectors, dog head circuit, cars in superposition.
+- `elhage-framework-2021` — Transformer Circuits Thread, Dec 2021. Mathematical Framework for Transformer Circuits; QK/OV decomposition, path expansion, induction heads.
+- `elhage-superposition-2022` — Transformer Circuits Thread, Sept 2022. Toy Models of Superposition; first rigorous demonstration; phase change; geometric structure.
+- `olsson-induction-heads-2022` — Transformer Circuits Thread / arXiv:2209.11895, Mar 2022. In-context Learning and Induction Heads; six arguments; phase change; fuzzy generalization.
+**Pages created:** [[Mechanistic Interpretability]], [[Superposition]], [[Circuits Framework]], [[Induction Heads]], [[olah-zoom-in-2020]], [[elhage-framework-2021]], [[elhage-superposition-2022]], [[olsson-induction-heads-2022]], [[Chris Olah]], [[Neel Nanda]]
+**Pages updated:** [[Anthropic]], [[index]]
+**Notes:** Wiki grew from 57 to 66 pages. This was a fetch-only session (no ingest protocol), writing all pages from live-fetched content. Key findings: (1) The circuits program's central claim — that neural network weights are literally readable as algorithms — has been demonstrated for zero-, one-, and two-layer attention-only transformers but not yet for full-scale models with MLP layers. (2) Superposition is now rigorously demonstrated in toy models and explains why polysemanticity exists: it's a deliberate compression strategy, not noise. The geometric structure (polytopes as Thomson problem solutions) is one of the most striking findings. (3) Induction heads are the most complete mechanistic account in language models: a two-head K-composition circuit, confirmed causally in small models, with strong correlational evidence for large models. (4) The phase-change framing — capabilities emerging abruptly, traceable to specific circuit formation — is the most safety-relevant finding: it provides a template for monitoring dangerous capability emergence. (5) MLP layers remain largely opaque to circuit analysis, acknowledged as the field's primary unsolved problem.
+
+---
+
+## [2026-04-07] ingest | Retrieval-Augmented Generation — Lewis et al. (2020) + Gao et al. (2023) survey
+
+**Type:** ingest
+**Sources fetched:**
+- `lewis-rag-2020` — arXiv:2005.11401. NeurIPS 2020. Original RAG paper; DPR + BART; RAG-Sequence vs. RAG-Token; SOTA on NQ, TriviaQA, WebQ, CuratedTrec.
+- `gao-rag-survey-2023` — arXiv:2312.10997. Dec 2023 survey. Naive/Advanced/Modular RAG taxonomy; retrieval/generation/augmentation tripartite analysis; evaluation frameworks.
+**Pages created:** [[Retrieval-Augmented Generation]], [[lewis-rag-2020]], [[gao-rag-survey-2023]]
+**Pages updated:** [[index]]
+**Notes:** Closes the RAG gap flagged in the Apr 7 lint. Key findings: (1) The 626M-parameter RAG system (DPR + BART-large) outperformed 11B T5 on most knowledge-intensive benchmarks — retrieval efficiency substitutes for raw parameter scale. (2) Hot-swappable index is a decisive practical advantage: no retraining to update knowledge; mismatched index dates collapse accuracy to 4–12%. (3) Diversity benefit is underappreciated: RAG-Sequence generates 83.5% distinct trigrams vs. BART's 70.7% on MS-MARCO — diversity emerges from retrieval variety, not decoding tricks. (4) Modular RAG is effectively the architecture of modern agentic systems — Self-RAG's reflection tokens and FLARE's confidence-triggered retrieval converge RAG and agency. (5) Retrieval quality is the binding constraint throughout the paradigm; generator improvements have diminishing returns without retrieval improvements. (6) RAG vs. long context is not a settled debate: 200K+ windows are cheaper per token but attending over a full corpus is orders of magnitude beyond any window; the two are complementary.
+
+---
+
+## [2026-04-07] ingest | Direct Preference Optimization — Rafailov et al. (2023)
+
+**Type:** ingest
+**Sources fetched:**
+- `rafailov-dpo-2023` — arXiv:2305.18290, NeurIPS 2023. Full paper: abstract, derivation, theoretical lemmas/theorems, three experiments (sentiment, summarization, dialogue), comparison to PPO.
+- `huggingface-dpo-trl-2023` — huggingface.co/blog/dpo-trl. Implementation guide: TRL DPOTrainer, QLoRA pipeline, dataset format, training metrics, hyperparameter guidance.
+**Pages created:** [[rafailov-dpo-2023]], [[Direct Preference Optimization]]
+**Pages updated:** [[RLHF]] (added DPO comparison section, updated open questions, cross-link), [[Alignment]] (updated DPO table entry to proper wikilink, added cross-link), [[index]]
+**Notes:** DPO was explicitly flagged as a gap in the last lint entry. Core insight: the partition function Z(x) in the optimal RLHF policy depends only on the prompt, not the completion — so it cancels algebraically when comparing preferred vs. rejected outputs. This makes the reward model redundant and collapses the full RLHF pipeline to a single binary cross-entropy loss. Key results: DPO exceeds PPO on sentiment control (beats even ground-truth-reward PPO), ~61% vs ~57% win rate on summarization, matches Best-of-128 on dialogue. Remaining open question flagged in RLHF page: does the PPO advantage re-emerge at frontier scale (>70B)?
+
+---
+
+## [2026-04-07] ingest | Raschka + Wolfe articles (4 sources)
+
+**Type:** ingest
+**Sources fetched:**
+- `raschka-attention-variants-2026` — Ahead of AI, Mar 22 2026. Visual guide to 7 attention variants in modern LLMs.
+- `raschka-coding-agent-2026` — Ahead of AI, Apr 4 2026. Components of a coding agent harness.
+- `wolfe-llm-benchmarks-2026` — Deep Learning Focus, Mar 30 2026. Anatomy of LLM benchmarks.
+- `wolfe-eval-statistics-2026` — Deep Learning Focus, Mar 9 2026. Statistical framework for LLM evaluations.
+**Pages created:** [[raschka-attention-variants-2026]], [[raschka-coding-agent-2026]], [[wolfe-llm-benchmarks-2026]], [[wolfe-eval-statistics-2026]], [[Grouped-Query Attention]], [[Multi-Head Latent Attention]], [[Hybrid Architectures]], [[AI Agents]], [[MMLU]], [[GPQA]], [[BIG-Bench]], [[Statistical Evaluation]]
+**Pages updated:** [[Multi-Head Attention]], [[Attention Mechanism]], [[index]]
+**Notes:** Wiki grew from 38 to 52 pages. Key findings: (1) MLA (DeepSeek-V2) is a quality-*preserving* efficiency technique, not a quality tradeoff — different from GQA. (2) Hybrid architectures (Mamba/SSM + periodic full attention) are being adopted at flagship scale (Qwen3.5), signalling the likely direction for long-context models. (3) "A lot of apparent model quality is really context quality" — Raschka's harness-quality framing directly challenges the "scale is everything" narrative. (4) MMLU has a 6.49% error rate (per MMLU-Redux); dirty benchmark data changes model rankings. (5) CLT fails below n~100: many specialized benchmarks (GPQA Diamond=198, AIME=30) are in this regime; narrow CIs there are overconfident. (6) Remaining gaps still open: interpretability, DPO, RAG, HumanEval.
+
+---
+
+## [2026-04-07] query | Historical timeline — created 4 history pages
+
+**Type:** query
+**Pages created:** [[AI History Timeline]], [[AI Winters]], [[Deep Learning Revolution]], [[Transformer Era]]
+**Pages touched:** [[index]]
+**Notes:** Filled the "History" gap in the index. Main timeline covers 1943–2025 in full chronological detail. Three supporting pages stub out the major sub-eras: the two AI winters, the 2012–2017 deep learning revolution, and the 2017–present Transformer era. All are sourced from already-ingested pages where possible; each flags key primary sources not yet ingested (AlexNet, Word2Vec, BERT, etc.) for a future ingest pass.
+
+---
+
 ## [2026-04-07] ingest | Source maps — Scaling Laws, RLHF/Alignment, Flash Attention, LoRA/QLoRA, Llama Family
 
 **Type:** ingest

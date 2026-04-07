@@ -4,8 +4,8 @@ type: concept
 tags: [alignment, rlhf, fine-tuning, reward-model, ppo, safety]
 created: 2026-04-07
 updated: 2026-04-07
-sources: [ouyang-instructgpt-2022, huggingface-rlhf-blog, bai-constitutional-ai-2022]
-related: [[Constitutional AI]], [[InstructGPT]], [[PPO]], [[Reward Model]], [[Fine-Tuning]], [[Alignment]], [[RLAIF]]
+sources: [ouyang-instructgpt-2022, huggingface-rlhf-blog, bai-constitutional-ai-2022, rafailov-dpo-2023]
+related: [[Constitutional AI]], [[InstructGPT]], [[PPO]], [[Reward Model]], [[Fine-Tuning]], [[Alignment]], [[RLAIF]], [[Direct Preference Optimization]]
 status: current
 ---
 
@@ -65,6 +65,20 @@ The KL penalty is critical — without it the policy quickly degenerates into re
 
 [[Constitutional AI]] (Anthropic, 2022) proposed replacing human annotators with the model itself, using a set of principles (a "constitution") to generate AI preference labels. Called **RLAIF** (RL from AI Feedback). Dramatically reduces human labeling cost while maintaining alignment quality. Now widely adopted alongside or instead of pure RLHF.
 
+## RLHF vs. DPO
+
+[[Direct Preference Optimization]] (Rafailov et al., 2023) eliminates both the reward model training stage and the PPO optimization loop. The key insight: the optimal policy under RLHF's KL-constrained objective implies a reward function expressible as `β log(π/π_ref)` — so a separate reward model is redundant. The resulting loss is binary cross-entropy on (prompt, chosen, rejected) triples. DPO matches or exceeds PPO on all tasks in the original paper and is now widely used as a simpler, cheaper alternative.
+
+**When to prefer DPO over PPO:**
+- Limited compute or annotation budget (no reward model training cost)
+- Standard alignment tasks (dialogue, summarization, instruction-following)
+- Teams without RL infrastructure
+
+**When PPO may retain advantages:**
+- Frontier-scale models where on-policy exploration matters (open research question)
+- Tasks requiring online adaptive sampling
+- When an explicit reward model is needed for other purposes (e.g., Best-of-N inference)
+
 ## Open-Source Tooling
 
 - **TRL** (HuggingFace) — PyTorch RLHF library; PPO for HF models
@@ -74,6 +88,7 @@ The KL penalty is critical — without it the policy quickly degenerates into re
 ## Connections
 
 - [[Constitutional AI]] — Anthropic's RLAIF variant; replaces human labels with AI feedback
+- [[Direct Preference Optimization]] — RL-free alternative to PPO-RLHF; same objective, no reward model
 - [[InstructGPT]] — the paper that validated RLHF at scale for instruction-following
 - [[Reward Model]] — the trained preference predictor; heart of the RLHF pipeline
 - [[PPO]] — the RL algorithm used for policy optimization
@@ -83,7 +98,8 @@ The KL penalty is critical — without it the policy quickly degenerates into re
 ## Open Questions
 
 - Can RLHF scale to frontier capabilities, or does reward hacking become unmanageable?
-- Is PPO the right RL algorithm, or are offline methods (ILQL, DPO) better?
+- Is PPO the right RL algorithm, or are offline methods (ILQL, DPO) better? DPO paper suggests offline methods suffice for standard alignment tasks.
+- Does DPO's advantage hold at frontier scale (>70B), or does on-policy exploration recover PPO's edge?
 - How many human labels are actually needed? How much can RLAIF replace human feedback?
 - Does RLHF improve reasoning or just surface helpfulness?
 

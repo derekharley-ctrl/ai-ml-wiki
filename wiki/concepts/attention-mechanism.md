@@ -4,8 +4,8 @@ type: concept
 tags: [attention, transformer, core-concept, nlp]
 created: 2026-04-07
 updated: 2026-04-07
-sources: [vaswani-attention-2017]
-related: [[Transformer Architecture]], [[Multi-Head Attention]], [[Positional Encoding]], [[Scaling Laws]]
+sources: [vaswani-attention-2017, raschka-attention-variants-2026]
+related: [[Transformer Architecture]], [[Multi-Head Attention]], [[Positional Encoding]], [[Scaling Laws]], [[Grouped-Query Attention]], [[Multi-Head Latent Attention]], [[Hybrid Architectures]], [[Flash Attention]]
 status: current
 ---
 
@@ -29,14 +29,24 @@ Attention is a learned weighting over a set of values, where the weights are com
 
 Think of attention as a soft, differentiable lookup table. The query is what you're looking for; the keys are what each slot can be looked up by; the values are what you retrieve. The softmax turns similarity scores into a probability distribution, and you return a weighted blend of all values rather than a hard lookup.
 
-## Variants (stubs — expand as sources arrive)
+## Variants
 
-- **Multi-Head Attention** — H parallel attention heads; see [[Multi-Head Attention]]
-- **Sparse attention** — attend to only a subset of positions (e.g. Longformer, BigBird)
-- **Linear attention** — approximate softmax attention in O(n) (e.g. Performer, RWKV)
-- **Flash Attention** — IO-aware exact attention; same result, much faster in practice
-- **Cross-attention** — Q from one sequence, K/V from another (used in encoder-decoder and diffusion)
-- **Grouped-Query Attention (GQA)** — fewer K/V heads than Q heads; used in Llama 2/3 for inference efficiency
+See [[raschka-attention-variants-2026]] for a comprehensive survey. The primary axes of variation are (1) KV cache compression and (2) long-context efficiency.
+
+**KV cache compression (inference efficiency):**
+- [[Multi-Head Attention]] (MHA) — Baseline; H heads, separate K/V per head.
+- [[Grouped-Query Attention]] (GQA) — Multiple Q heads share K/V projections; reduces cache by grouping factor; practical standard for most modern models.
+- Multi-Query Attention (MQA) — Single K/V head; extreme cache reduction. Special case of GQA.
+- [[Multi-Head Latent Attention]] (MLA) — Caches compressed latent instead of K/V; DeepSeek-V2/V3. Quality-preserving.
+
+**Long-context efficiency (sequence length):**
+- [[Flash Attention]] — IO-aware exact attention; same math, memory-efficient tiling; 2–4× speedup.
+- Sliding Window Attention (SWA) — Local window; O(n) cost; preserves global attention in periodic layers.
+- DeepSeek Sparse Attention (DSA) — Learned sparse patterns via indexer-selector; adaptive context window.
+- [[Hybrid Architectures]] — Replace most attention layers with linear/SSM ops; periodic full-attention retained. Qwen3.5, Kimi K2.
+
+**Other variants:**
+- Cross-attention — Q from one sequence, K/V from another; encoder-decoder and diffusion models.
 
 ## Connections
 
@@ -53,4 +63,5 @@ Think of attention as a soft, differentiable lookup table. The query is what you
 
 ## Sources
 
-- `vaswani-attention-2017`
+- vaswani-attention-2017
+- raschka-attention-variants-2026

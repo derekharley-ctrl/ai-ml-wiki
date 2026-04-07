@@ -4,8 +4,8 @@ type: concept
 tags: [alignment, safety, rlhf, values, anthropic, openai]
 created: 2026-04-07
 updated: 2026-04-07
-sources: [ouyang-instructgpt-2022, bai-constitutional-ai-2022, huggingface-rlhf-blog]
-related: [[RLHF]], [[Constitutional AI]], [[Reward Model]], [[InstructGPT]], [[AI Safety]]
+sources: [ouyang-instructgpt-2022, bai-constitutional-ai-2022, huggingface-rlhf-blog, rafailov-dpo-2023]
+related: [[RLHF]], [[Constitutional AI]], [[Reward Model]], [[InstructGPT]], [[AI Safety]], [[Direct Preference Optimization]]
 status: draft
 ---
 
@@ -28,13 +28,14 @@ AI alignment is the problem of ensuring that an AI system's behaviour matches th
 |-----------|-------------|-----------|
 | RLHF | Human preference rankings → reward model → PPO | InstructGPT (2022) |
 | RLAIF / Constitutional AI | AI-generated preference labels via principles | Bai et al. (2022) |
-| DPO | Direct Preference Optimization; RL-free; trains on preference pairs directly | Rafailov et al. (2023) |
+| [[Direct Preference Optimization\|DPO]] | RL-free; reparameterizes reward as log-ratio of policy/reference; binary cross-entropy loss on preference pairs | Rafailov et al. (2023) |
 | SFT | Supervised fine-tuning on demonstrations; first stage of all alignment pipelines | Various |
 
 ## Connections
 
-- [[RLHF]] — primary alignment training method
-- [[Constitutional AI]] — Anthropic's RLAIF variant
+- [[RLHF]] — primary alignment training method; PPO-based
+- [[Direct Preference Optimization]] — RL-free alternative to RLHF; same objective without reward model or PPO loop
+- [[Constitutional AI]] — Anthropic's RLAIF variant; AI-generated preference labels
 - [[AI Safety]] — alignment is a subset of the broader safety problem
 - [[InstructGPT]] — defining paper for RLHF-based alignment
 
@@ -49,3 +50,4 @@ AI alignment is the problem of ensuring that an AI system's behaviour matches th
 - `ouyang-instructgpt-2022`
 - `bai-constitutional-ai-2022`
 - `huggingface-rlhf-blog`
+- `rafailov-dpo-2023`

@@ -1,21 +1,29 @@
 # Wiki Index
 
-_Last updated: 2026-04-07 | Pages: 34 | Sources ingested: 8_
+_Last updated: 2026-04-07 | Pages: 69 | Sources ingested: 23_
 
 ---
 
 ## Concepts
+- [[AI Agents]] — Control loops wrapping LLMs with tools, memory, and context management; "context quality = model quality."
 - [[Alignment]] — Making LLM behaviour match human intent; techniques include RLHF, Constitutional AI, DPO.
 - [[Attention Mechanism]] — Core operation in transformers; computes weighted sums over value vectors using query-key dot products.
+- [[Circuits Framework]] — Mathematical formalism for transformer reverse-engineering: QK/OV decomposition, virtual weights, residual stream subspaces, path expansion.
 - [[Constitutional AI]] — Anthropic's RLAIF method; self-critique + AI-generated preference labels; replaces human harm labeling.
 - [[Flash Attention]] — IO-aware exact attention; tiles computation in SRAM to avoid materializing N×N matrix; 2-4× faster.
+- [[Hybrid Architectures]] — Mix of linear/SSM layers with periodic full-attention; emerging frontier for long-context efficiency.
+- [[Induction Heads]] — Two-head attention circuit implementing [A][B]…[A]→[B] pattern completion; primary mechanism for in-context learning; forms via phase change during training.
+- [[Mechanistic Interpretability]] — Reverse-engineering the computations in neural networks; circuits program; superposition as the central obstacle; safety motivation.
+- [[Superposition]] — Neural networks representing more features than dimensions via near-orthogonal directions; polysemanticity; phase-change governed; geometric structure (polytopes).
 - [[Mixture of Experts]] — Sparse architecture replacing dense FFNs with routed expert networks; decouples parameter count from compute.
+- [[Retrieval-Augmented Generation]] — Architectural pattern combining parametric LLM knowledge with a dynamically retrieved non-parametric corpus; grounds generation, enables knowledge updates without retraining.
 - [[RLHF]] — Three-stage alignment: SFT → reward model on human rankings → PPO fine-tuning with KL penalty.
 - [[Scaling Laws]] — Power-law relationships between loss and N/D/C. Kaplan (2020) established; Chinchilla (2022) revised optimal token/param ratio to ~20:1.
 - [[Sparse Activation]] — Principle of activating only a fraction of parameters per input; MoE is the dominant implementation.
 - [[Transformer Architecture]] — Dominant neural architecture since 2017; stacks self-attention and feed-forward layers.
 
 ## Models
+- [[Codex]] — GPT-3 fine-tuned on GitHub Python; introduced HumanEval; ~20× more parameter-efficient than general models for code.
 - [[GPT-OSS 120B]] — OpenAI's open-weight MoE; 117B/5.1B active; 128 experts/4 active; Apache 2.0; single H100 (2025).
 - [[GPT-OSS 20B]] — Companion small model; 21B/3.6B active; 32 experts/4 active; local-deployment target.
 - [[Llama Family]] — Meta's open-weight dense models; Llama 2 (4K ctx, 2T tokens) → Llama 3 (128K ctx, 15T tokens, 405B).
@@ -31,9 +39,23 @@ _Last updated: 2026-04-07 | Pages: 34 | Sources ingested: 8_
 - [[cai-moe-survey-2024]] — Cai et al. (2024). Comprehensive MoE survey with novel taxonomy; IEEE TKDE 2025.
 - [[kamath-llms-deep-dive-2024]] — Kamath et al. Textbook + open-source notebooks covering LLMs end-to-end.
 - [[amidi-transformers-study-guide]] — Amidi & Amidi. Illustrated reference guide; Transformers and LLMs.
+- [[raschka-attention-variants-2026]] — Raschka (Mar 2026). Survey of 7 attention variants: MHA, GQA, MLA, SWA, DSA, Gated, Hybrid.
+- [[raschka-coding-agent-2026]] — Raschka (Apr 2026). Six components of a coding agent harness; "context quality = model quality."
+- [[wolfe-llm-benchmarks-2026]] — Wolfe (Mar 2026). Anatomy of LLM benchmarks: MMLU, GPQA, BIG-Bench, IFEval, AlpacaEval, IRT methods.
+- [[wolfe-eval-statistics-2026]] — Wolfe (Mar 2026). Statistical framework for LLM evals: SE, CIs, clustered errors, power analysis, CLT failure at n<100.
+- [[rafailov-dpo-2023]] — Rafailov et al. (2023). Direct Preference Optimization; closed-form reward reparameterization; eliminates reward model and PPO from RLHF pipeline.
+- [[lewis-rag-2020]] — Lewis et al. (2020). NeurIPS. Original RAG paper; DPR retriever + BART generator; SOTA on 3 open-domain QA benchmarks; introduced RAG-Sequence and RAG-Token.
+- [[gao-rag-survey-2023]] — Gao et al. (2023). Comprehensive RAG survey; three-paradigm taxonomy (Naive/Advanced/Modular); retrieval, generation, and augmentation analysis.
+- [[olah-zoom-in-2020]] — Olah et al. (2020). Distill. Founding document for circuits interpretability; curve detectors, dog head circuit, cars in superposition, three claims.
+- [[elhage-framework-2021]] — Elhage et al. (2021). Mathematical framework for transformer circuits; QK/OV decomposition, path expansion, induction heads.
+- [[elhage-superposition-2022]] — Elhage et al. (2022). Toy Models of Superposition; direct demonstration of superposition; phase change; geometric structure (polytopes).
+- [[olsson-induction-heads-2022]] — Olsson et al. (2022). In-context Learning and Induction Heads; six lines of evidence; phase change during training; fuzzy generalization.
+- [[chen-codex-2021]] — Chen et al. (2021). Codex: GPT-3 fine-tuned on GitHub Python; introduced HumanEval and the unbiased pass@k estimator.
 
 ## People
 - [[Ashish Vaswani]] — Lead author of "Attention Is All You Need"; co-inventor of the Transformer.
+- [[Chris Olah]] — Founded the circuits interpretability program (Distill 2020); leads Anthropic's Transformer Circuits Thread.
+- [[Neel Nanda]] — Core contributor to Transformer Circuits Thread; creator of TransformerLens; now at Google DeepMind.
 - [[Noam Shazeer]] — Co-inventor of the Transformer AND inventor of sparsely-gated MoE (both 2017); founded Character.AI.
 
 ## Organizations
@@ -43,17 +65,28 @@ _Last updated: 2026-04-07 | Pages: 34 | Sources ingested: 8_
 - [[Mistral AI]] — French lab; released Mixtral 8x7B; known for efficient open-weight models.
 
 ## Techniques
+- [[Direct Preference Optimization]] — RL-free alignment technique; reparameterizes RLHF reward as log policy ratio; binary cross-entropy on preference pairs; no reward model, no PPO.
 - [[Expert Routing]] — Router mechanisms, load balancing strategies, and capacity management for MoE models.
+- [[Grouped-Query Attention]] — Multiple Q heads share K/V projections; dominant KV cache reduction technique in modern models.
 - [[LoRA]] — Low-Rank Adaptation; freeze base model, train rank-r matrices; 10,000× fewer params than full fine-tuning.
 - [[Multi-Head Attention]] — H parallel attention heads; enables attending to different representation subspaces simultaneously.
+- [[Multi-Head Latent Attention]] — DeepSeek-V2/V3 variant; caches compressed latent instead of K/V; quality-preserving efficiency.
 - [[Positional Encoding]] — Injects sequence order into permutation-invariant attention; covers sinusoidal, RoPE, ALiBi.
 - [[QLoRA]] — LoRA + 4-bit NF4 base model quantization; fine-tune 65B on single 48GB GPU.
+- [[Statistical Evaluation]] — Rigorous stats for LLM benchmarks: SE, CIs, clustered errors, power analysis, CLT failure at n<100.
 
 ## Benchmarks
+- [[HumanEval]] — 164 hand-crafted Python problems; execution-based; pass@k metric. Saturated at frontier; HumanEval+ (80× tests) has more headroom.
+- [[MMLU]] — ~16K questions, 57 subjects; most-used general knowledge benchmark. Extended via MMLU-Pro (harder) and MMLU-Redux (quality-audited).
+- [[GPQA]] — 596 expert-written questions in biology/chemistry/physics; "Google-proof"; Diamond subset (198q) is the hard target.
+- [[BIG-Bench]] — 204-task community benchmark. Saturated → BIG-Bench Hard (23 tasks, also saturated) → BIG-Bench Extra Hard (active, 2025).
 - [[SWE-bench]] — Real GitHub issue resolution; primary signal for agentic coding capability.
 
 ## History
-_(none yet)_
+- [[AI History Timeline]] — Comprehensive 1943–2025 chronology; from McCulloch-Pitts neurons to reasoning models.
+- [[AI Winters]] — The two funding collapses (1974–1980, 1987–1993): causes, effects, and lessons.
+- [[Deep Learning Revolution]] — 2012–2017; AlexNet to Transformer. The period when deep learning took over.
+- [[Transformer Era]] — 2017–present; BERT, GPT, scaling, ChatGPT moment, open weights, MoE, reasoning.
 
 ## Outputs
 _(none yet)_
