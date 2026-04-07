@@ -1,0 +1,16 @@
+# AI Model Sources List
+
+- [This Shouldn't Be Able to Run 120B Locally](https://www.youtube.com/watch?v=RkzCAaIV_cQ)
+- [Introducing gpt-oss](https://openai.com/index/introducing-gpt-oss/)
+- [gpt-oss Model Card PDF](https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf)
+- [openai/gpt-oss-120b HF](https://huggingface.co/openai/gpt-oss-120b)
+- [Unsloth gpt-oss Guide](https://unsloth.ai/docs/models/gpt-oss-how-to-run-and-fine-tune)
+- [Visual Guide to MoE](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts)
+- [Hugging Face MoE Blog](https://www.huggingface.co/blog/moe)
+- [MoE Survey arXiv](https://arxiv.org/abs/2407.06204)
+- [IBM MoE Explainer](https://www.ibm.com/think/topics/mixture-of-experts)
+- [MoE YouTube Visual](https://www.youtube.com/watch?v=0QQlYR1r6pQ)
+- [MoE LLMs Substack](https://cameronrwolfe.substack.com/p/moe-llms)
+- [DeepLearning.AI Resources](https://www.deeplearning.ai/resources/)
+- [LLMs Deep Dive GitHub](https://github.com/springer-llms-deep-dive/llms-deep-dive-tutorials)
+- [Transformers Study Guide](https://leanpub.com/transformers-large-language-models)

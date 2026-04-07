@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "af3d2adbfd95d8e4",
+    "type": "split",
+    "children": [
+      {
+        "id": "c57cded79b5ee300",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "356957e8b09327e5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki/models/llama-family.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "llama-family"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "b36d26dbe5422db4",
+    "type": "split",
+    "children": [
+      {
+        "id": "1e39511e0a5c47e9",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3407b57421dab685",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "9d7750eef9098af7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "2c4f4abce0603440",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f34e2dbd3f7d8e86",
+    "type": "split",
+    "children": [
+      {
+        "id": "6f7b12d6fed46283",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d7850d23c1d11df1",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "wiki/models/llama-family.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for llama-family"
+            }
+          },
+          {
+            "id": "4a308c54a9cbb1d1",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "wiki/models/llama-family.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from llama-family"
+            }
+          },
+          {
+            "id": "30c5f4841bd33ab9",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "a72d094b6a1fae9e",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "3ac7590e11c2b23e",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "wiki/models/llama-family.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of llama-family"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "356957e8b09327e5",
+  "lastOpenFiles": [
+    "wiki/models/gpt-oss-20b.md",
+    "wiki/models/deepseek-v3.md",
+    "wiki/organizations/anthropic.md",
+    "wiki/models/gpt-oss-120b.md",
+    "wiki/concepts/alignment.md",
+    "wiki/techniques/qlora.md",
+    "wiki/models/llama-family.md",
+    "wiki/techniques/lora.md",
+    "wiki/techniques/multi-head-attention.md",
+    "wiki/concepts/constitutional-ai.md",
+    "wiki/concepts/attention-mechanism.md",
+    "wiki/concepts/transformer-architecture.md",
+    "wiki/concepts/sparse-activation.md",
+    "wiki/concepts/rlhf.md",
+    "wiki/concepts/flash-attention.md",
+    "wiki/papers/ouyang-instructgpt-2022.md",
+    "wiki/concepts/scaling-laws.md",
+    "wiki/papers/hoffmann-chinchilla-2022.md",
+    "wiki/papers/kaplan-scaling-laws-2020.md",
+    "wiki/organizations/mistral-ai.md",
+    "wiki/benchmarks/swe-bench.md",
+    "wiki/people/noam-shazeer.md",
+    "wiki/index.md.tmp.92482.1775565245774",
+    "wiki/papers/amidi-transformers-study-guide.md",
+    "wiki/papers/kamath-llms-deep-dive-2024.md",
+    "wiki/organizations/deeplearning-ai.md",
+    "wiki/overview.md.tmp.92482.1775565089492",
+    "wiki/techniques/expert-routing.md",
+    "raw/articles/~$ Model Sources List.txt",
+    "raw/articles/AI Model Sources List.txt",
+    "outputs",
+    "wiki/outputs",
+    "wiki/history",
+    "wiki/benchmarks",
+    "wiki/models",
+    "raw/talks"
+  ]
+}
