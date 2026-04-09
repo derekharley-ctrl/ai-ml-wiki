@@ -1,6 +1,6 @@
 # Wiki Index
 
-_Last updated: 2026-04-07 | Pages: 76 | Sources ingested: 29_
+_Last updated: 2026-04-08 | Pages: 90 | Sources ingested: 35_
 
 ---
 
@@ -14,6 +14,7 @@ _Last updated: 2026-04-07 | Pages: 76 | Sources ingested: 29_
 - [[Flash Attention]] — IO-aware exact attention; tiles computation in SRAM to avoid materializing N×N matrix; 2-4× faster.
 - [[Hybrid Architectures]] — Interleaving of SSM/linear layers with sparse full-attention layers; O(n) cost with exact-retrieval capability. Jamba, Zamba are key examples.
 - [[Induction Heads]] — Two-head attention circuit implementing [A][B]…[A]→[B] pattern completion; primary mechanism for in-context learning; forms via phase change during training.
+- [[Linear Algebra Foundations]] — Vectors, matrices, dot products, and linear transformations mapped directly to transformer operations; the mathematical language of this wiki.
 - [[Mechanistic Interpretability]] — Reverse-engineering the computations in neural networks; circuits program; superposition as the central obstacle; safety motivation.
 - [[Superposition]] — Neural networks representing more features than dimensions via near-orthogonal directions; polysemanticity; phase-change governed; geometric structure (polytopes).
 - [[Mixture of Experts]] — Sparse architecture replacing dense FFNs with routed expert networks; decouples parameter count from compute.
@@ -26,6 +27,10 @@ _Last updated: 2026-04-07 | Pages: 76 | Sources ingested: 29_
 - [[Transformer Architecture]] — Dominant neural architecture since 2017; stacks self-attention and feed-forward layers.
 
 ## Models
+- [[Claude Family (Anthropic)]] — Four-generation lineage (Claude 1–4 + Mythos Preview); Constitutional AI alignment; 200K context; Mythos is a "step change" above Claude 4 with restricted access via Project Glasswing.
+- [[Gemini Family (Google DeepMind)]] — Three-tier (Ultra/Pro/Flash/Nano) multimodal-native family; 1M token context from 1.5; 2.5 Pro achieves GPQA Diamond 84.0% with integrated thinking mode.
+- [[GPT Family (OpenAI)]] — GPT-3 (175B, few-shot) through GPT-4.1 (1M context, SWE-bench 54.6%); architecture undisclosed from GPT-4 onward; likely MoE from GPT-4.
+- [[OpenAI o-series (Reasoning Models)]] — o1 through o4-mini; hidden chain-of-thought; ARC-AGI breakthrough (87.5% with o3); o4-mini adds tool use in thinking.
 - [[Codex]] — GPT-3 fine-tuned on GitHub Python; introduced HumanEval; ~20× more parameter-efficient than general models for code.
 - [[GPT-OSS 120B]] — OpenAI's open-weight MoE; 117B/5.1B active; 128 experts/4 active; Apache 2.0; single H100 (2025).
 - [[GPT-OSS 20B]] — Companion small model; 21B/3.6B active; 32 experts/4 active; local-deployment target.
@@ -56,6 +61,13 @@ _Last updated: 2026-04-07 | Pages: 76 | Sources ingested: 29_
 - [[olsson-induction-heads-2022]] — Olsson et al. (2022). In-context Learning and Induction Heads; six lines of evidence; phase change during training; fuzzy generalization.
 - [[chen-codex-2021]] — Chen et al. (2021). Codex: GPT-3 fine-tuned on GitHub Python; introduced HumanEval and the unbiased pass@k estimator.
 - [[deepseek-r1-2025]] — DeepSeek-AI (2025). arXiv:2501.12948. RL with verifiable rewards produces emergent reasoning; matches o1-1217 on AIME; fully open weights and training recipe.
+- [[sanderson-linear-algebra-2016]] — Sanderson (3Blue1Brown, 2016). Free 16-video series; geometric intuition for linear algebra; chapter-by-chapter AI/ML relevance mapped.
+- [[anthropic-mythos-glasswing-2026]] — Anthropic (2026). Claude Mythos Preview and Project Glasswing announcement; restricted-access cybersecurity-capable frontier model; benchmark comparisons vs. Opus 4.6.
+- [[brown-gpt3-2020]] — Brown et al. (2020). Language Models are Few-Shot Learners. arXiv:2005.14165. Introduced GPT-3; established few-shot in-context learning at scale.
+- [[openai-gpt4-techreport-2023]] — OpenAI (2023). GPT-4 Technical Report. arXiv:2303.08774. Benchmark results; architecture deliberately undisclosed.
+- [[openai-gpt4o-blog-2024]] — OpenAI (2024). Hello, GPT-4o. End-to-end multimodal training; 2× speed; 50% cost reduction vs GPT-4 Turbo.
+- [[openai-o1-system-card-2024]] — OpenAI (2024). o1 System Card. Extended CoT; AIME 74.4%; GPQA Diamond 78.1%; deliberative alignment; hidden reasoning analysis.
+- [[arc-prize-o3-2024]] — ARC Prize Foundation (2024). o3 ARC-AGI evaluation; 87.5% score ending four-year benchmark stagnation.
 
 ## People
 - [[Ashish Vaswani]] — Lead author of "Attention Is All You Need"; co-inventor of the Transformer.
@@ -96,7 +108,14 @@ _Last updated: 2026-04-07 | Pages: 76 | Sources ingested: 29_
 - [[Transformer Era]] — 2017–present; BERT, GPT, scaling, ChatGPT moment, open weights, MoE, reasoning.
 
 ## Outputs
-_(none yet)_
+- [[Primer: Learning Path for Complete Beginners]] — Master index for the beginner learning path: all 7 stages, time estimates, external resources, and reading order.
+- [[Primer: Stage 0 — Math Foundations]] — Beginner primer: why linear algebra, what vectors/matrices/dot products are, and how to learn them efficiently via 3Blue1Brown.
+- [[Primer: Stage 1 — History and Context]] — Beginner primer: the full narrative arc from 1950s rule-based AI through both winters to AlexNet (2012) and the Transformer (2017).
+- [[Primer: Stage 2 — The Transformer Core]] — Beginner primer: attention mechanism, queries/keys/values, multi-head attention, residual stream, and positional encoding from first principles.
+- [[Primer: Stage 3 — Scale and Training]] — Beginner primer: pre-training, scaling laws, the Chinchilla result, embeddings, fine-tuning, LoRA, and QLoRA explained for a complete novice.
+- [[Primer: Stage 4 — Alignment]] — Beginner primer: the alignment problem, SFT, reward models, RLHF, InstructGPT, Constitutional AI, and DPO explained for a complete novice.
+- [[Primer: Stage 5 — Modern Capabilities]] — Beginner primer: Mixture of Experts, Retrieval-Augmented Generation, reasoning models, and AI agents explained for a complete novice.
+- [[Primer: Stage 6 — Looking Inside the Black Box]] — Beginner primer: mechanistic interpretability, the circuits hypothesis, induction heads, superposition, and the safety motivation.
 
 ---
 

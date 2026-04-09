@@ -5,6 +5,63 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-04-08] ingest | Frontier model pages: GPT Family, Gemini Family, OpenAI o-series
+
+**Type:** ingest
+**Sources:** brown-gpt3-2020, openai-gpt4-techreport-2023, openai-gpt4o-blog-2024, openai-gpt41-blog-2025, openai-o1-system-card-2024, arc-prize-o3-2024, google-gemini1-techreport-2023, google-gemini15-techreport-2024, google-gemini25-techreport-2025
+**Pages created:** [[GPT Family (OpenAI)]], [[Gemini Family (Google DeepMind)]], [[OpenAI o-series (Reasoning Models)]]
+**Pages updated:** [[index]] (90 pages, 35 sources)
+**Notes:** Three frontier model family pages added. GPT Family covers GPT-3 (175B, few-shot ICL) through GPT-4.1 (1M context, SWE-bench 54.6%); documents OpenAI's architectural secrecy post-GPT-4 and the MoE speculation (8×220B = 1.76T). Gemini Family covers the Ultra/Pro/Flash/Nano tier structure, the Gemini 1.0 MMLU benchmark controversy (CoT@32 vs. GPT-4's 5-shot — non-comparable), Gemini 1.5 Pro's confirmed sparse MoE + 1M token context (100% recall to 530K tokens), and Gemini 2.5's integrated thinking mode (GPQA Diamond 84.0%, AIME 2025 86.7%). OpenAI o-series covers o1 through o4-mini: deliberative alignment, hidden CoT, the ARC-AGI breakthrough (o3 at 87.5% ending four-year stagnation), Apollo Research's 37% alignment-faking finding for o1, and o4-mini's novel tool-use-in-thinking capability.
+
+---
+
+## [2026-04-08] ingest | Claude Family page created; Mythos Preview + Project Glasswing incorporated
+
+**Type:** ingest
+**Source:** anthropic-mythos-glasswing-2026
+**Pages created:** [[Claude Family (Anthropic)]]
+**Pages updated:** [[index]] (87 pages, 31 sources)
+**Notes:** Created the full Claude family model page covering all generations from Claude 1 (2023) through Claude Mythos Preview (April 2026). The page documents: the Haiku/Sonnet/Opus tier structure (introduced with Claude 3); the Constitutional AI + RLHF alignment pipeline across all generations; Claude 3 Opus's launch benchmarks vs. GPT-4 and Gemini Ultra; the 3.5 Sonnet computer use capability and SWE-bench trajectory; Claude 3.7 Sonnet's hybrid extended thinking; and the Claude 4 lineage. The Mythos Preview section is the most recent and most significant addition: Anthropic's most capable model to date, described as a "step change" above Claude 4, with benchmark gains of +13–24 pp over Opus 4.6 across SWE-bench Pro (77.8%), SWE-bench Verified (93.9%), Terminal-Bench 2.0 (82.0%), and CyberGym (83.1%). Security capabilities are emergent from coding/reasoning, not explicit training. Full-chain autonomous exploit capability (find + develop exploits with minimal human guidance) is the primary reason for restricted-only access via Project Glasswing. Glasswing founding partners (AWS, Apple, Broadcom, Cisco, CrowdStrike, Google, JPMorganChase, Linux Foundation, Microsoft, NVIDIA, Palo Alto Networks) plus ~40+ vetted security orgs. Financial commitments: $100M usage credits, $2.5M to Alpha-Omega/OpenSSF, $1.5M to Apache Software Foundation.
+
+---
+
+## [2026-04-07] ingest + output | 3B1B Linear Algebra ingested; learning path hub and math foundations concept page created
+
+**Type:** ingest + output
+**Source:** sanderson-linear-algebra-2016
+**Pages created:** [[Linear Algebra Foundations]], [[sanderson-linear-algebra-2016]], [[Primer: Learning Path for Complete Beginners]]
+**Pages updated:** [[index]] (86 pages, 30 sources)
+**Notes:** Ingested 3Blue1Brown's "Essence of Linear Algebra" (16-video free series) as the primary math prerequisite for this wiki. Chose linear algebra over calculus because it directly underpins transformer operations at inference time (vectors = embeddings, dot products = attention scores, matrices = projections). Created a concept page mapping each chapter to specific transformer operations (Ch 9 dot products → attention score formula; Ch 3 linear transformations → Q/K/V projections; Ch 8 nonsquare matrices → d_model→d_head projection; Ch 13 change of basis → attention subspace interpretation). Also created a learning path hub page ([[Primer: Learning Path for Complete Beginners]]) as the master index for the full beginner track, with stage descriptions, time estimates, external resources table, and a note on pacing.
+
+---
+
+## [2026-04-07] output | Beginner primers — Stage 4 (Alignment), Stage 5 (Modern Capabilities), Stage 6 (Interpretability)
+
+**Type:** output
+**Pages created:** [[Primer: Stage 4 — Alignment]], [[Primer: Stage 5 — Modern Capabilities]], [[Primer: Stage 6 — Looking Inside the Black Box]]
+**Pages updated:** [[index]]
+**Notes:** Three beginner primer pages written for a complete novice who has completed Stages 0–3 of the learning path. Stage 4 covers the alignment problem, SFT, reward models, RLHF (with the dog-training analogy), InstructGPT's 1.3B-beats-175B result, Constitutional AI, and DPO. Stage 5 covers the cost of dense models, Mixture of Experts (with the hospital-specialist analogy), RAG (with the library-access analogy), reasoning models and emergent CoT from RL reward, AI agents, and the "context quality = model quality" principle. Stage 6 covers the black box problem, the circuits hypothesis, induction heads as in-context learning mechanism, superposition (with the warehouse analogy), the safety motivation for interpretability, and an honest note about the mathematical depth of the technical pages. All three pages include a "Before moving on" checklist. Wiki grows from 80 to 83 pages.
+
+---
+
+## [2026-04-07] output | Beginner primers — Stage 2 (Transformer Core) and Stage 3 (Scale and Training)
+
+**Type:** output
+**Pages created:** [[Primer: Stage 2 — The Transformer Core]], [[Primer: Stage 3 — Scale and Training]]
+**Pages updated:** [[index]] (page count 78 → 80, two entries added to Outputs section)
+**Notes:** Two full beginner primer pages written for a complete novice adult learner. Both use plain English, analogies, and gentle formula introductions with every symbol explained. Stage 2 covers: the prediction task, RNN limitations, the attention mechanism, the library analogy for Q/K/V, the attention score formula, multi-head attention, the feed-forward layer, residual connections, positional encoding, and layer stacking — with a 10-item comprehension checklist. Stage 3 covers: pre-training as next-token prediction, Kaplan (2020) scaling laws, the Chinchilla result (20 tokens/param), embeddings as geometric meaning, fine-tuning, LoRA (10,000× parameter reduction), QLoRA (NF4 quantisation, 65B on a single GPU), and the Llama family as a concrete reference — with a 10-item checklist.
+
+---
+
+## [2026-04-07] output | Beginner primer pages: Stage 0 (Math) and Stage 1 (History)
+
+**Type:** output
+**Pages created:** [[Primer: Stage 0 — Math Foundations]], [[Primer: Stage 1 — History and Context]]
+**Pages updated:** [[index]] (page count 76 → 78, Outputs section populated)
+**Notes:** Two long-form beginner primer pages written at novice level (plain English, analogies, no unexplained jargon). Stage 0 covers linear algebra — vectors, matrices, dot products — with the 3Blue1Brown viewing guide and rationale for choosing linear algebra over calculus as the first math track. Stage 1 covers the full AI history narrative from 1950s symbolic AI through both AI winters to AlexNet (2012) and the Transformer (2017), framing it as story rather than lecture. Both pages end with "Before moving on" checklists. These are the entry point for a reader with zero AI/ML background.
+
+---
+
 ## [2026-04-07] lint | Full wiki health check and gap-filling (69 → 76 pages)
 
 **Type:** lint
