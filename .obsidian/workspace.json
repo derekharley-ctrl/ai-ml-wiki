@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "c57cded79b5ee300",
+        "id": "dd8c5304dd075419",
         "type": "tabs",
         "children": [
           {
-            "id": "356957e8b09327e5",
+            "id": "96c5377d62bcf713",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/models/llama-family.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "llama-family"
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
             }
           }
         ]
@@ -94,7 +90,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "wiki/models/llama-family.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +99,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "Backlinks for llama-family"
+              "title": "Backlinks"
             }
           },
           {
@@ -113,12 +108,11 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "wiki/models/llama-family.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from llama-family"
+              "title": "Outgoing links"
             }
           },
           {
@@ -156,13 +150,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "wiki/models/llama-family.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "Outline of llama-family"
+              "title": "Outline"
             }
           }
         ]
@@ -183,43 +176,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "356957e8b09327e5",
+  "active": "96c5377d62bcf713",
   "lastOpenFiles": [
-    "wiki/models/gpt-oss-20b.md",
-    "wiki/models/deepseek-v3.md",
-    "wiki/organizations/anthropic.md",
-    "wiki/models/gpt-oss-120b.md",
-    "wiki/concepts/alignment.md",
-    "wiki/techniques/qlora.md",
-    "wiki/models/llama-family.md",
-    "wiki/techniques/lora.md",
-    "wiki/techniques/multi-head-attention.md",
-    "wiki/concepts/constitutional-ai.md",
-    "wiki/concepts/attention-mechanism.md",
-    "wiki/concepts/transformer-architecture.md",
-    "wiki/concepts/sparse-activation.md",
-    "wiki/concepts/rlhf.md",
-    "wiki/concepts/flash-attention.md",
-    "wiki/papers/ouyang-instructgpt-2022.md",
-    "wiki/concepts/scaling-laws.md",
-    "wiki/papers/hoffmann-chinchilla-2022.md",
-    "wiki/papers/kaplan-scaling-laws-2020.md",
-    "wiki/organizations/mistral-ai.md",
-    "wiki/benchmarks/swe-bench.md",
-    "wiki/people/noam-shazeer.md",
+    "wiki/concepts/bert.md",
+    "wiki/concepts/emergent-abilities.md",
+    "wiki/organizations/google-deepmind.md",
+    "wiki/models/gemma-family.md",
+    "wiki/index.md.tmp.67028.1775992335390",
+    "wiki/concepts/rlaif.md",
+    "wiki/people/andrew-ng.md",
+    "wiki/benchmarks/benchmarks-overview.md",
+    "wiki/models/gemini-family.md",
+    "wiki/models/grok-family.md",
+    "wiki/models/mistral-family.md",
+    "wiki/models/qwen-family.md",
+    "wiki/models/deepseek-family.md",
+    "wiki/papers/model-family-deltas-2026-04-12.md",
+    "wiki/models/claude-family.md",
+    "wiki/models/codex.md",
+    "wiki/organizations/google-brain.md",
+    "wiki/models/gpt-family.md",
+    "raw/articles/sanderson-linear-algebra-2016.md",
+    "raw/articles/model-family-deltas-2026-04-12.md",
+    "raw/articles/ai-model-sources-list.md",
+    "wiki/concepts/hybrid-architectures.md",
+    "raw/README.md",
+    "2026-04-12.md",
+    "wiki/models/openai-o-series.md",
+    "wiki/outputs/primer-stage6-interpretability.md",
+    "wiki/outputs/primer-stage3-scale-training.md",
+    "wiki/papers/wolfe-eval-statistics-2026.md.tmp.30568.1775571722691",
     "wiki/index.md.tmp.92482.1775565245774",
-    "wiki/papers/amidi-transformers-study-guide.md",
-    "wiki/papers/kamath-llms-deep-dive-2024.md",
-    "wiki/organizations/deeplearning-ai.md",
     "wiki/overview.md.tmp.92482.1775565089492",
-    "wiki/techniques/expert-routing.md",
     "raw/articles/~$ Model Sources List.txt",
     "raw/articles/AI Model Sources List.txt",
     "outputs",
     "wiki/outputs",
     "wiki/history",
-    "wiki/benchmarks",
-    "wiki/models",
-    "raw/talks"
+    "wiki/benchmarks"
   ]
 }
