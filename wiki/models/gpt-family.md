@@ -3,15 +3,15 @@ title: "GPT Family (OpenAI)"
 type: model
 tags: [gpt, openai, language-model, frontier-model, chat]
 created: 2026-04-08
-updated: 2026-04-08
-sources: [brown-gpt3-2020, openai-gpt4-techreport-2023, openai-gpt4o-blog-2024, openai-gpt41-blog-2025]
-related: [[InstructGPT]], [[Scaling Laws]], [[RLHF]], [[OpenAI o-series]], [[Mixture of Experts]], [[Fine-Tuning]]
+updated: 2026-04-12
+sources: [brown-gpt3-2020, openai-gpt4-techreport-2023, openai-gpt4o-blog-2024, openai-gpt41-blog-2025, model-family-deltas-2026-04-12]
+related: [[InstructGPT]], [[Scaling Laws]], [[RLHF]], [[OpenAI o-series (Reasoning Models)]], [[Mixture of Experts]], [[Fine-Tuning]]
 status: current
 ---
 
 ## Summary
 
-The GPT (Generative Pre-trained Transformer) family is OpenAI's primary line of chat and general-purpose language models. Beginning with GPT-3 (2020), which demonstrated that scale alone could produce emergent few-shot capabilities, the family advanced through InstructGPT/ChatGPT (2022), GPT-4 (2023), GPT-4o (2024), and GPT-4.1 (2025). OpenAI has maintained near-total architectural secrecy since GPT-4; confirmed model sizes and internal structure remain undisclosed. The family parallels the separately branded [[OpenAI o-series]] reasoning models, which share some lineage but are optimised for extended chain-of-thought deliberation rather than fast chat responses.
+The GPT (Generative Pre-trained Transformer) family is OpenAI's primary line of chat and general-purpose language models. Beginning with GPT-3 (2020), which demonstrated that scale alone could produce emergent few-shot capabilities, the family advanced through InstructGPT/ChatGPT (2022), GPT-4 (2023), GPT-4o (2024), GPT-4.1 (2025), and GPT-5 / GPT-5.4 (2025-2026). OpenAI has maintained near-total architectural secrecy since GPT-4; confirmed model sizes and internal structure remain undisclosed. The family still parallels the separately branded [[OpenAI o-series (Reasoning Models)]] line, but the split is less clean than it was in 2024-2025 because GPT-5 itself is positioned as a unified system with routing between faster and deeper reasoning modes.
 
 ---
 
@@ -31,6 +31,11 @@ The GPT (Generative Pre-trained Transformer) family is OpenAI's primary line of 
 | GPT-4.1 | 2025-04 | 1M | 1M token context; SWE-bench coding leap |
 | GPT-4.1 mini | 2025-04 | 1M | Efficient variant of GPT-4.1 |
 | GPT-4.1 nano | 2025-04 | 1M | Smallest/fastest; on-device class |
+| GPT-5 | 2025-08 | 1M+ | Unified routed system; converges chat and reasoning |
+| GPT-5 pro | 2025-08 | 1M+ | Longer-thinking top tier for hardest work |
+| GPT-5.4 | 2026-03 | 1,050,000 | Current flagship for professional work |
+| GPT-5.4 mini | 2026-03 | 1,050,000 | Efficient GPT-5.4 tier |
+| GPT-5.4 nano | 2026-03 | 1,050,000 | Lowest-latency GPT-5.4 tier |
 
 ---
 
@@ -101,6 +106,24 @@ A larger dense model than GPT-4o, emphasising broader world knowledge, improved 
 
 **Three-model family:** GPT-4.1, GPT-4.1 mini, and GPT-4.1 nano — targeting frontier capability, efficiency, and on-device use respectively.
 
+## GPT-5 and GPT-5.4 (August 2025 - March 2026)
+
+### GPT-5
+
+OpenAI introduced GPT-5 on **2025-08-07** as a unified system rather than a simple continuation of the GPT-4.x naming pattern. The key positioning change is routing: GPT-5 chooses between faster and deeper reasoning paths inside one product family, reducing the earlier separation between "chat model" and "reasoning model." `GPT-5 pro` launched alongside it as the highest-compute tier for especially difficult work.
+
+This is strategically important because it changes how the GPT family should be framed. Earlier generations sat beside the o-series as a comparatively straightforward chat line; GPT-5 instead absorbs some of the reasoning-model story into the main flagship family.
+
+### GPT-5.4
+
+OpenAI introduced GPT-5.4 on **2026-03-05** as the current frontier GPT family state for professional work. The current product docs list:
+
+- **Context window:** 1,050,000 tokens
+- **Efficiency tiers:** GPT-5.4, GPT-5.4 mini, GPT-5.4 nano
+- **Positioning:** the highest-capability OpenAI general model for professional workflows
+
+The 1,050,000-token figure is notable because it preserves the ultra-long-context arc opened by GPT-4.1 while resetting the family baseline under the GPT-5.x naming scheme.
+
 ---
 
 ## Benchmark Comparison
@@ -113,6 +136,7 @@ A larger dense model than GPT-4o, emphasising broader world knowledge, improved 
 | GPT-4o | 88.7% | 53.6% | 90.2% | 33.2% |
 | GPT-4o mini | 82.0% | 40.2% | 87.2% | — |
 | GPT-4.1 | ~90% | ~55% | ~92% | 54.6% |
+| GPT-5 / GPT-5.4 | — | — | — | — |
 
 ---
 
@@ -125,7 +149,7 @@ A larger dense model than GPT-4o, emphasising broader world knowledge, improved 
 - Rotary positional embeddings (RoPE) from GPT-4 onward (inferred from context length scaling)
 
 **What is not confirmed:**
-- Parameter count for GPT-4, GPT-4o, GPT-4.5, GPT-4.1
+- Parameter count for GPT-4, GPT-4o, GPT-4.5, GPT-4.1, GPT-5, GPT-5.4
 - Whether GPT-4 or successors use MoE (credibly rumoured but never confirmed)
 - Training data composition and filtering for GPT-4+
 - Number of training tokens
@@ -137,7 +161,7 @@ A larger dense model than GPT-4o, emphasising broader world knowledge, improved 
 ## Connections
 
 - [[InstructGPT]] — The RLHF paper that established the alignment method used in ChatGPT and all successors
-- [[OpenAI o-series]] — The parallel reasoning model line (o1, o3, o4); extends the GPT base models with extended chain-of-thought training
+- [[OpenAI o-series (Reasoning Models)]] — The parallel reasoning model line (o1, o3, o4); extends the GPT base models with extended chain-of-thought training
 - [[Scaling Laws]] — Power-law relationships that predicted GPT-4's capability level from GPT-3 trends
 - [[RLHF]] — The training technique that transforms base GPT models into instruction-following assistants
 - [[Mixture of Experts]] — The likely architecture for GPT-4+; relevant to understanding capability and cost
@@ -147,6 +171,7 @@ A larger dense model than GPT-4o, emphasising broader world knowledge, improved 
 ## Open Questions
 
 - What is GPT-4's actual architecture? OpenAI has maintained unprecedented secrecy; MoE is widely believed but unconfirmed.
+- Does GPT-5 use a materially new architecture, or mainly a new routing/product-layer abstraction over the same broad foundation?
 - What training data does GPT-4+ use? The Common Crawl + books + Wikipedia recipe from GPT-3 is almost certainly outdated; newer data sources unknown.
 - How does GPT-4.1's 1M context window work at inference — is full attention computed, or is there approximation?
 - What is the architectural relationship between GPT-4.1 and the o4-mini reasoning model released around the same time?
@@ -158,3 +183,4 @@ A larger dense model than GPT-4o, emphasising broader world knowledge, improved 
 - `openai-gpt4-techreport-2023` — OpenAI (2023). GPT-4 Technical Report. arXiv:2303.08774.
 - `openai-gpt4o-blog-2024` — OpenAI (2024). Hello, GPT-4o. https://openai.com/index/hello-gpt-4o/
 - `openai-gpt41-blog-2025` — OpenAI (2025). GPT-4.1 release announcement. https://openai.com/index/gpt-4-1/
+- `model-family-deltas-2026-04-12` — Update memo capturing GPT-5 (2025-08-07) and GPT-5.4 (2026-03-05) as the current GPT family state.

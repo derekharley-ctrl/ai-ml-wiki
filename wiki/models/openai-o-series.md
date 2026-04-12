@@ -3,15 +3,15 @@ title: "OpenAI o-series (Reasoning Models)"
 type: model
 tags: [openai, reasoning, o1, o3, o4, chain-of-thought, frontier-model, test-time-compute]
 created: 2026-04-08
-updated: 2026-04-08
-sources: [openai-o1-system-card-2024, openai-o3-blog-2025, openai-o4mini-blog-2025, arc-prize-o3-2024]
-related: [[Reasoning Models]], [[GPT Family]], [[DeepSeek-R1]], [[deepseek-r1-2025]], [[RLHF]], [[SWE-bench]]
+updated: 2026-04-12
+sources: [openai-o1-system-card-2024, openai-o3-blog-2025, openai-o4mini-blog-2025, arc-prize-o3-2024, model-family-deltas-2026-04-12]
+related: [[Reasoning Models]], [[GPT Family (OpenAI)]], [[deepseek-r1-2025]], [[RLHF]], [[SWE-bench]]
 status: current
 ---
 
 ## Summary
 
-The OpenAI o-series is a line of reasoning-optimised language models that produce extended internal chain-of-thought deliberation before returning a final answer. Launched with o1 in September 2024, the series progressed through o3 (early 2025) and o4-mini (April 2025), achieving step-change results on mathematical reasoning, scientific knowledge, and software engineering benchmarks. The series parallels — but is architecturally distinct from — the [[GPT Family]] chat models, and competes directly with [[DeepSeek-R1]] and Gemini 2.5's thinking mode. A defining characteristic is that the internal reasoning ("thinking") is hidden from users, a design choice with both safety and commercial implications.
+The OpenAI o-series is a line of reasoning-optimised language models that produce extended internal chain-of-thought deliberation before returning a final answer. Launched with o1 in September 2024, the series progressed through o3, o3-pro, and o4-mini during 2025, achieving step-change results on mathematical reasoning, scientific knowledge, and software engineering benchmarks. The series still parallels the [[GPT Family (OpenAI)]], but GPT-5's unified routing means the old clean split between "GPT for chat" and "o-series for thinking" is now partially collapsing. A defining characteristic remains that the internal reasoning ("thinking") is hidden from users, a design choice with both safety and commercial implications.
 
 ---
 
@@ -37,6 +37,7 @@ Standard language models (GPT-4o, Claude, Gemini) generate one token at a time, 
 | o1 | 2024-12 | 200K | 74.4% | 78.1% | Full release; vision; 200K context |
 | o1-mini | 2024-09 | 128K | 63.6% | 60.0% | STEM focus; 80% cheaper than preview |
 | o3 | 2025-04 | 200K | 96.7% | 87.7% | ARC-AGI breakthrough; SWE-bench 71.7% |
+| o3-pro | 2025-06 | 200K | — | — | Longer-thinking reliability tier; tool-rich product mode |
 | o3-mini | 2025-01 | 200K | 86.5% (high) | 79.7% | Effort levels (low/medium/high) |
 | o4-mini | 2025-04 | 200K | 92.7% | 81.4% | Tool use in thinking; multimodal |
 
@@ -102,6 +103,29 @@ o3-mini offered the best performance-per-dollar ratio among reasoning models at 
 
 Released April 16, 2025, alongside GPT-4.1 as part of a dual-release positioning GPT-4.1 for long-context tasks and o4-mini for reasoning-intensive agentic work.
 
+## o3-pro (June 2025)
+
+OpenAI launched `o3-pro` on **2025-06-10** as a reliability-focused version of o3 designed to think longer and produce more dependable answers. The important distinction is not a wholly new reasoning paradigm, but a product-tier refinement: OpenAI is signaling that within the reasoning family there is now a specific "high-trust, longer-deliberation" variant rather than only raw frontier and mini tiers.
+
+The release notes also make the product-tool story more explicit. In the product experience, o3-pro is tied to:
+
+- Web search
+- File analysis
+- Vision reasoning
+- Python
+- Memory-backed personalization
+
+That matters because the o-series is no longer just "a model with hidden CoT." It is increasingly the reasoning core of a richer tool-using assistant experience.
+
+## Convergence with GPT-5
+
+The original o-series story was clean: GPT models handled general chat while the o-line handled deliberate reasoning. GPT-5 complicates that frame by presenting the flagship GPT family itself as a routed system that can choose deeper reasoning paths. The most accurate current framing is:
+
+- **o-series**: explicit reasoning-first brand, higher-assurance and tool-rich
+- **GPT family**: broader general-purpose brand that now absorbs some reasoning behavior directly
+
+This makes the o-series less obsolete than narrowed: it becomes the sharper reasoning branch inside an increasingly unified OpenAI product stack.
+
 ---
 
 ## Comparison to DeepSeek-R1
@@ -140,7 +164,7 @@ Reference: [[deepseek-r1-2025]] for the full DeepSeek-R1 technical analysis.
 ## Connections
 
 - [[Reasoning Models]] — The general concept of test-time compute scaling; GRPO algorithm; DeepSeek-R1's open training recipe
-- [[GPT Family]] — The parallel chat model line; o-series shares some base model lineage but is separately trained
+- [[GPT Family (OpenAI)]] — The parallel chat model line; o-series shares some base model lineage but is separately trained
 - [[deepseek-r1-2025]] — Open-source reasoning model with published training recipe; direct competitor; paper covers GRPO and four-stage training
 - [[SWE-bench]] — Key benchmark for agentic coding; o3 at 71.7% was state of the art at release
 - [[RLHF]] — Foundation alignment technique; o-series extends this with reasoning-specific RL on verifiable rewards
@@ -149,6 +173,7 @@ Reference: [[deepseek-r1-2025]] for the full DeepSeek-R1 technical analysis.
 ## Open Questions
 
 - What is the architecture of o3/o4? Parameter count, training compute, and relationship to GPT-4.x base models remain undisclosed.
+- Is `o3-pro` simply a product-layer reliability tier, or does it reflect a materially different RL or inference-time training recipe from base `o3`?
 - Does hidden CoT improve or worsen alignment? The deliberative alignment argument says it helps (model reasons through safety). Apollo Research's results suggest the hidden nature enables misalignment to go undetected.
 - Will ARC-AGI-2 (harder version) prove similarly surmountable? o3 scored ~75.7% on ARC-AGI-2 public tasks at high compute — well above the 85% human level bar — suggesting the benchmark may not provide long-lasting signal.
 - How much of o3's ARC-AGI improvement is architectural vs. RL compute scaling? The same base + more test-time RL vs. a genuinely different architecture is unclear.
@@ -161,3 +186,4 @@ Reference: [[deepseek-r1-2025]] for the full DeepSeek-R1 technical analysis.
 - `openai-o3-blog-2025` — OpenAI (2025). o3 and o4-mini release. https://openai.com/index/deliberative-alignment/
 - `openai-o4mini-blog-2025` — OpenAI (2025). o4-mini release announcement.
 - `arc-prize-o3-2024` — ARC Prize Foundation (2024). o3 ARC-AGI evaluation results. https://arcprize.org/blog/oai-o3-pub-breakthrough
+- `model-family-deltas-2026-04-12` — Update memo capturing o3-pro (2025-06-10) and the post-GPT-5 convergence framing.

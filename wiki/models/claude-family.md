@@ -3,15 +3,15 @@ title: "Claude Family (Anthropic)"
 type: model
 tags: [anthropic, claude, frontier-model, alignment, constitutional-ai, safety, cybersecurity]
 created: 2026-04-08
-updated: 2026-04-08
-sources: [bai-constitutional-ai-2022, anthropic-claude3-techreport-2024, anthropic-mythos-glasswing-2026]
+updated: 2026-04-12
+sources: [bai-constitutional-ai-2022, anthropic-claude3-techreport-2024, anthropic-mythos-glasswing-2026, model-family-deltas-2026-04-12]
 related: [[Anthropic]], [[Constitutional AI]], [[RLHF]], [[Alignment]], [[Mechanistic Interpretability]], [[Reasoning Models]], [[SWE-bench]]
 status: current
 ---
 
 ## Summary
 
-The Claude family is Anthropic's series of frontier language models, spanning four named generations (Claude 1 through Claude 4) plus a restricted-preview successor (Claude Mythos), released from 2023 through 2026. Claude models are distinguished by their grounding in Constitutional AI and Anthropic's HHH (Helpful, Harmless, Honest) framework, their unusually long context windows from early in the lineage, and a consistent safety-first release philosophy that includes limited or staged access for the most capable variants. Claude 3 (2024) established the Haiku/Sonnet/Opus tier vocabulary that has persisted across generations; Claude Mythos Preview (April 2026) represents Anthropic's most capable model to date — a stated "step change" above Claude 4 — with restricted access pending the development of new safeguards.
+The Claude family is Anthropic's series of frontier language models, spanning four named generations (Claude 1 through Claude 4.6) plus a restricted-preview successor (Claude Mythos), released from 2023 through 2026. Claude models are distinguished by their grounding in Constitutional AI and Anthropic's HHH (Helpful, Harmless, Honest) framework, their unusually long context windows from early in the lineage, and a consistent safety-first release philosophy that includes limited or staged access for the most capable variants. Claude 3 (2024) established the Haiku/Sonnet/Opus tier vocabulary that has persisted across generations; the current public docs now center the active numbered lineup on Claude Haiku 4.5, Claude Sonnet 4.6, and Claude Opus 4.6, while Claude Mythos Preview (April 2026) sits above them as a restricted-access branch.
 
 ---
 
@@ -44,10 +44,9 @@ Not every tier is released simultaneously, and capability has increased substant
 | Claude 3.5 Haiku | Oct 2024 | 200K tokens | Fastest Claude 3.5; matched prior Sonnet quality |
 | Claude 3.5 Sonnet v2 | Oct 2024 | 200K tokens | Improved coding; enhanced computer use |
 | Claude 3.7 Sonnet | Feb 2025 | 200K tokens | First Claude with extended thinking (hybrid CoT); SOTA SWE-bench |
-| Claude 4 Haiku | 2025 | 200K tokens | Cost-efficient Claude 4 tier |
-| Claude 4 Sonnet | 2025 | 200K tokens | Workhorse Claude 4; strong coding and reasoning |
-| Claude 4 Opus | 2025 | 200K tokens | Most capable Claude 4; top-tier reasoning |
-| Claude Opus 4.6 | Early 2026 | 200K tokens | Refined frontier model before Mythos |
+| Claude Haiku 4.5 | 2025-2026 | 200K tokens | Current efficient tier in public docs |
+| Claude Sonnet 4.6 | Early 2026 | 200K tokens (1M beta) | Current workhorse frontier tier |
+| Claude Opus 4.6 | Early 2026 | 200K tokens (1M beta) | Current top public Claude model |
 | **Claude Mythos Preview** | **Apr 2026** | **TBD** | **"Step change" above Claude 4; restricted preview only** |
 
 ---
@@ -125,9 +124,18 @@ The extended thinking approach is architecturally distinct from DeepSeek-R1's pu
 
 ---
 
-## Claude 4 (2025)
+## Claude 4.5 / 4.6 (2025-2026)
 
-Claude 4 continued the generation cadence with Haiku/Sonnet/Opus tiers. The Claude 4 Opus represents the most capable model in the numbered Claude lineage before the Mythos generation. Claude Opus 4.6 is the refined variant of the Opus tier that served as the primary frontier model through early 2026.
+The earlier version of this page treated "Claude 4" as a coarse generational snapshot. Anthropic's current model docs are more specific: the active numbered family state is now expressed as **Claude Haiku 4.5**, **Claude Sonnet 4.6**, and **Claude Opus 4.6**.
+
+This is a meaningful update, not a cosmetic rename:
+
+- `Claude Opus 4.6` is presented as the best choice for the most complex work.
+- `Claude Sonnet 4.6` is the current general-purpose production tier.
+- `Claude Haiku 4.5` is the active efficiency tier.
+- `Opus 4.6` and `Sonnet 4.6` support **200K context by default** and **1M context in beta**.
+
+The family therefore now has a clearer split between public product tiers and the separate restricted Mythos branch.
 
 **Claude Opus 4.6 benchmark reference points** (used for Mythos comparison below):
 - SWE-bench Pro: 53.4%
@@ -207,7 +215,7 @@ This represents a notable shift in Anthropic's release philosophy: prior Claude 
 | Constitutional AI | Confirmed, all generations | RLAIF self-critique; replaces human harm labeling |
 | RLHF | Confirmed, all generations | Used in combination with CAI |
 | Extended thinking | Confirmed from 3.7 | Hybrid on/off; variable compute budget |
-| Context window | Confirmed | 200K from Claude 2.1 onward |
+| Context window | Confirmed | 200K from Claude 2.1 onward; 1M beta on Opus 4.6 and Sonnet 4.6 |
 | Architecture (Transformer) | Implicit | Never explicitly confirmed but consistent with all evidence |
 | MoE usage | Undisclosed | Whether any Claude model uses sparse MoE has not been confirmed |
 | Parameter counts | Undisclosed | No Claude model has had parameter counts officially disclosed |
@@ -248,3 +256,4 @@ Anthropic has not published parameter counts, expert counts (if MoE), or granula
 - `bai-constitutional-ai-2022` — Bai et al. (2022). *Constitutional AI: Harmlessness from AI Feedback.* arXiv:2212.08073. Primary methodology paper for Claude's alignment approach.
 - `anthropic-claude3-techreport-2024` — Anthropic (2024). *Claude 3 Model Card.* Benchmark comparisons, safety evaluations, Constitutional AI pipeline description.
 - `anthropic-mythos-glasswing-2026` — Anthropic (2026-04-07). *Project Glasswing and Claude Mythos Preview announcement.* https://www.anthropic.com/glasswing
+- `model-family-deltas-2026-04-12` — Update memo capturing the public-family shift to Claude Haiku 4.5, Sonnet 4.6, and Opus 4.6.

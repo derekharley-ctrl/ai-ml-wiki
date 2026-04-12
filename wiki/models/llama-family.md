@@ -3,15 +3,15 @@ title: "Llama Family"
 type: model
 tags: [meta, open-weight, decoder-only, llama, foundational]
 created: 2026-04-07
-updated: 2026-04-07
-sources: [touvron-llama2-2023, meta-llama3-blog-2024, meta-llama31-blog-2024]
+updated: 2026-04-12
+sources: [touvron-llama2-2023, meta-llama3-blog-2024, meta-llama31-blog-2024, model-family-deltas-2026-04-12]
 related: [[Transformer Architecture]], [[RLHF]], [[Grouped-Query Attention]], [[Mixture of Experts]], [[QLoRA]], [[LoRA]]
 status: current
 ---
 
 ## Summary
 
-The Llama family is Meta's series of open-weight decoder-only transformer models. Starting with Llama 1 (2023), it has become the dominant base model for open-source fine-tuning, research, and deployment. Llama 2 introduced RLHF-aligned chat variants and GQA; Llama 3 expanded to 15T training tokens and 128K context (3.1); Llama 3.1 405B is the largest openly available dense model as of mid-2024. Permissive licensing (with scale restrictions for Llama 2; more open for Llama 3) made it the foundation for most open-weight ecosystem work.
+The Llama family is Meta's series of open-weight foundation models. Starting with Llama 1 (2023), it became the dominant base model for open-source fine-tuning, research, and deployment. Llama 2 introduced RLHF-aligned chat variants and GQA; Llama 3 expanded to 15T training tokens and 128K context (3.1). Llama 4 then marked the family's biggest architectural break so far: Meta moved from dense text-first models to natively multimodal Mixture-of-Experts systems. Permissive licensing (with scale restrictions for Llama 2; more open for Llama 3+) made Llama the foundation for much of the open-weight ecosystem.
 
 ## Model Generations
 
@@ -71,22 +71,41 @@ The Llama family is Meta's series of open-weight decoder-only transformer models
 
 **Agentic stack:** Llama Stack (standardised interfaces), Llama Guard 3 (multilingual safety), Prompt Guard (injection filtering).
 
+### Llama 4 (April 2025)
+
+`Llama 4` released on **2025-04-05** and materially changed the family's story.
+
+**Key shifts:**
+
+- **Native multimodality** rather than text-first design
+- **Mixture of Experts** rather than the dense-only strategy emphasized in Llama 3.1
+- Much more aggressive context scaling in the flagship variants
+
+Two high-signal variants described in the source:
+
+| Model | Activated / Total Params | Context | Notes |
+|------|---------------------------|---------|-------|
+| Llama 4 Scout | 17B active / 109B total | 10M | Smaller MoE multimodal model |
+| Llama 4 Maverick | 17B active / 400B total | 1M | Larger MoE multimodal model |
+
+This means the older framing of Llama as "the major dense alternative to frontier MoE labs" is no longer correct. With Llama 4, Meta joined the same broad architectural turn toward sparse activation and multimodal integration.
+
 ## Architecture Notes
 
-All Llama models are **decoder-only transformers** using:
+Llama models are still fundamentally **Transformer-based** and continue to use:
 - **RoPE** positional embeddings (rotary, enabling length extrapolation)
 - **SwiGLU** activation in FFN layers
 - **RMSNorm** (pre-norm) instead of LayerNorm
 - **GQA** (Grouped-Query Attention) for inference efficiency — fewer KV heads than Q heads, reducing KV cache size
 
-Meta deliberately chose **dense architecture** for Llama 3.1 over MoE for training stability — a contrast with [[GPT-OSS 120B]] and [[DeepSeek-V3]] which use MoE at similar parameter budgets.
+Meta deliberately chose **dense architecture** for Llama 3.1 over MoE for training stability, but that stopped being true with Llama 4. The family now spans both dense and MoE eras.
 
 ## Why Llama Matters for the Ecosystem
 
 1. **Most fine-tuned base model**: The majority of open-source fine-tuned models (Vicuna, WizardLM, Guanaco, Orca, etc.) use Llama as base
 2. **LoRA/QLoRA target**: Most PEFT fine-tuning tutorials and tooling target Llama
 3. **Research baseline**: Academic papers benchmark against Llama variants
-4. **Chinchilla compliance**: Llama 3's 15T token training is far beyond Chinchilla-optimal for its sizes — demonstrating that over-training (beyond compute-optimal) produces better inference-time models when deployment cost matters
+4. **Open-weight architectural benchmark**: Llama 4 signals that the open-weight ecosystem is not staying a generation behind the frontier on multimodality and MoE
 
 ## Connections
 
@@ -99,12 +118,13 @@ Meta deliberately chose **dense architecture** for Llama 3.1 over MoE for traini
 
 ## Open Questions
 
-- Will Llama 4 adopt MoE? (Rumoured as of early 2025)
 - How does Llama 3.1 405B compare to GPT-4 on reasoning benchmarks?
 - What is the true extent of the alignment tax across Llama generations?
+- How much of Llama 4's practical quality gain comes from multimodality vs. MoE vs. larger context?
 
 ## Sources
 
 - `touvron-llama2-2023` — arXiv:2307.09288
 - `meta-llama3-blog-2024` — ai.meta.com/blog/meta-llama-3/
 - `meta-llama31-blog-2024` — ai.meta.com/blog/meta-llama-3-1/
+- `model-family-deltas-2026-04-12` — Update memo capturing Llama 4 (2025-04-05) as the family's shift to multimodal MoE models.

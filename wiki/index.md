@@ -1,11 +1,14 @@
 # Wiki Index
 
-_Last updated: 2026-04-08 | Pages: 90 | Sources ingested: 35_
+_Last updated: 2026-04-12 | Pages: 103 | Sources ingested: 36_
 
 ---
 
 ## Concepts
 - [[AI Agents]] — Control loops wrapping LLMs with tools, memory, and context management; "context quality = model quality."
+- [[BERT]] — Bidirectional Transformer encoder (Google, 2018); established pre-train → fine-tune paradigm in NLP; encoder-only branch of the Transformer family.
+- [[Emergent Abilities]] — Capabilities appearing only above a scale threshold; real phase-change vs. measurement-artifact debate; safety relevance.
+- [[RLAIF]] — Reinforcement Learning from AI Feedback; replaces human annotators with an AI judge; the labeling mechanism behind Constitutional AI.
 - [[Alignment]] — Making LLM behaviour match human intent; techniques include RLHF, Constitutional AI, DPO.
 - [[Attention Mechanism]] — Core operation in transformers; computes weighted sums over value vectors using query-key dot products.
 - [[Circuits Framework]] — Mathematical formalism for transformer reverse-engineering: QK/OV decomposition, virtual weights, residual stream subspaces, path expansion.
@@ -27,16 +30,21 @@ _Last updated: 2026-04-08 | Pages: 90 | Sources ingested: 35_
 - [[Transformer Architecture]] — Dominant neural architecture since 2017; stacks self-attention and feed-forward layers.
 
 ## Models
-- [[Claude Family (Anthropic)]] — Four-generation lineage (Claude 1–4 + Mythos Preview); Constitutional AI alignment; 200K context; Mythos is a "step change" above Claude 4 with restricted access via Project Glasswing.
-- [[Gemini Family (Google DeepMind)]] — Three-tier (Ultra/Pro/Flash/Nano) multimodal-native family; 1M token context from 1.5; 2.5 Pro achieves GPQA Diamond 84.0% with integrated thinking mode.
-- [[GPT Family (OpenAI)]] — GPT-3 (175B, few-shot) through GPT-4.1 (1M context, SWE-bench 54.6%); architecture undisclosed from GPT-4 onward; likely MoE from GPT-4.
-- [[OpenAI o-series (Reasoning Models)]] — o1 through o4-mini; hidden chain-of-thought; ARC-AGI breakthrough (87.5% with o3); o4-mini adds tool use in thinking.
+- [[Claude Family (Anthropic)]] — Anthropic's full frontier lineage through Claude Haiku 4.5 / Sonnet 4.6 / Opus 4.6 plus the restricted Mythos branch.
+- [[DeepSeek Family]] — Open-weight family evolving from V3 into think/non-think and tool-integrated reasoning variants.
+- [[Gemini Family (Google DeepMind)]] — Multimodal Google family now extending through Gemini 3 / 3.1 with Deep Think as a specialized reasoning tier.
+- [[Gemma Family]] — Google's open mobile-first family; Gemma 3n targets low-memory multilingual multimodal deployment.
+- [[GPT Family (OpenAI)]] — OpenAI's main GPT line now extends through GPT-5 / GPT-5.4 with 1,050,000-token context and unified routed reasoning.
+- [[Grok Family]] — xAI's frontier family; current snapshot centers on reasoning-first Grok 4.20 with 2M context.
+- [[OpenAI o-series (Reasoning Models)]] — o1 through o4-mini plus o3-pro; hidden chain-of-thought reasoning branch now partly converging with GPT-5.
 - [[Codex]] — GPT-3 fine-tuned on GitHub Python; introduced HumanEval; ~20× more parameter-efficient than general models for code.
 - [[GPT-OSS 120B]] — OpenAI's open-weight MoE; 117B/5.1B active; 128 experts/4 active; Apache 2.0; single H100 (2025).
 - [[GPT-OSS 20B]] — Companion small model; 21B/3.6B active; 32 experts/4 active; local-deployment target.
 - [[InstructGPT]] — OpenAI's RLHF-trained GPT-3; 1.3B aligned model beats 175B base on instruction-following; established the SFT→reward model→PPO template.
-- [[Llama Family]] — Meta's open-weight dense models; Llama 2 (4K ctx, 2T tokens) → Llama 3 (128K ctx, 15T tokens, 405B).
+- [[Llama Family]] — Meta's open family from dense Llama 2/3 into multimodal MoE Llama 4 (Scout and Maverick).
 - [[Mixtral 8x7B]] — Mistral's open MoE; 47B/12.8B active; 8 experts/2 active; popularized MoE in open source (2023).
+- [[Mistral Family]] — Current family page spanning Mixtral, multimodal Large/Medium tiers, hybrid Small, and Magistral reasoning models.
+- [[Qwen Family]] — Alibaba's open family spanning dense and MoE models with switchable thinking/non-thinking modes.
 - [[Switch Transformer]] — Google's foundational MoE; top-1 routing, auxiliary loss, 7× T5 speedup (2022).
 - [[DeepSeek-V3]] — 671B/37B active; auxiliary-loss-free balancing; FP8 training; ~$5.6M training cost (2024).
 
@@ -68,8 +76,10 @@ _Last updated: 2026-04-08 | Pages: 90 | Sources ingested: 35_
 - [[openai-gpt4o-blog-2024]] — OpenAI (2024). Hello, GPT-4o. End-to-end multimodal training; 2× speed; 50% cost reduction vs GPT-4 Turbo.
 - [[openai-o1-system-card-2024]] — OpenAI (2024). o1 System Card. Extended CoT; AIME 74.4%; GPQA Diamond 78.1%; deliberative alignment; hidden reasoning analysis.
 - [[arc-prize-o3-2024]] — ARC Prize Foundation (2024). o3 ARC-AGI evaluation; 87.5% score ending four-year benchmark stagnation.
+- [[model-family-deltas-2026-04-12]] — Update memo (2026-04-12). Delta map for model-family pages: GPT-5.4, o3-pro, Claude 4.5/4.6, Gemini 3, Llama 4, DeepSeek family, and missing Qwen/Gemma/Mistral/Grok pages.
 
 ## People
+- [[Andrew Ng]] — Co-founder of Google Brain; founder of DeepLearning.AI and Coursera's ML specialization; key figure in AI education.
 - [[Ashish Vaswani]] — Lead author of "Attention Is All You Need"; co-inventor of the Transformer.
 - [[Chris Olah]] — Founded the circuits interpretability program (Distill 2020); leads Anthropic's Transformer Circuits Thread.
 - [[Neel Nanda]] — Core contributor to Transformer Circuits Thread; creator of TransformerLens; now at Google DeepMind.
@@ -79,6 +89,7 @@ _Last updated: 2026-04-08 | Pages: 90 | Sources ingested: 35_
 - [[Anthropic]] — AI safety company; developed Constitutional AI, Claude, interpretability research.
 - [[DeepLearning.AI]] — Andrew Ng's education platform; free course slides, eBooks, and short courses.
 - [[Google Brain]] — Research lab; birthplace of the Transformer. Merged into Google DeepMind (2023).
+- [[Google DeepMind]] — Formed 2023 from Google Brain + DeepMind merger; responsible for Gemini, Gemma, and the Chinchilla scaling laws.
 - [[Mistral AI]] — French lab; released Mixtral 8x7B; known for efficient open-weight models.
 
 ## Techniques
@@ -95,6 +106,7 @@ _Last updated: 2026-04-08 | Pages: 90 | Sources ingested: 35_
 - [[Statistical Evaluation]] — Rigorous stats for LLM benchmarks: SE, CIs, clustered errors, power analysis, CLT failure at n<100.
 
 ## Benchmarks
+- [[Benchmarks Overview]] — Hub page: the benchmark landscape, failure modes (saturation, contamination, protocol inconsistency), and what good evaluation looks like.
 - [[HumanEval]] — 164 hand-crafted Python problems; execution-based; pass@k metric. Saturated at frontier; HumanEval+ (80× tests) has more headroom.
 - [[MMLU]] — ~16K questions, 57 subjects; most-used general knowledge benchmark. Extended via MMLU-Pro (harder) and MMLU-Redux (quality-audited).
 - [[GPQA]] — 596 expert-written questions in biology/chemistry/physics; "Google-proof"; Diamond subset (198q) is the hard target.

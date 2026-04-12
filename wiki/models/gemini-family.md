@@ -3,15 +3,15 @@ title: "Gemini Family (Google DeepMind)"
 type: model
 tags: [gemini, google, google-deepmind, language-model, frontier-model, multimodal, mixture-of-experts]
 created: 2026-04-07
-updated: 2026-04-07
-sources: [google-gemini1-techreport-2023, google-gemini15-techreport-2024, google-gemini25-techreport-2025]
+updated: 2026-04-12
+sources: [google-gemini1-techreport-2023, google-gemini15-techreport-2024, google-gemini25-techreport-2025, model-family-deltas-2026-04-12]
 related: [[Google Brain]], [[Transformer Architecture]], [[Scaling Laws]], [[Mixture of Experts]]
 status: current
 ---
 
 ## Summary
 
-The Gemini family is Google DeepMind's series of frontier multimodal models, spanning four generations (1.0 through 2.5) released between December 2023 and 2025. Gemini is distinguished by two architectural commitments made from the outset: native multimodality (text, image, audio, and video processed through shared weights, not bolted-on adapters) and training on Google's custom TPU infrastructure via JAX and the Pathways system. Beginning with Gemini 1.5, the family adopted a confirmed sparse [[Mixture of Experts]] architecture. The naming convention organizes models into tiers — Ultra, Pro, Flash, Nano — encoding capability and deployment target. As of mid-2025, Gemini 2.5 Pro is one of the top-ranked frontier models on reasoning, coding, and long-context benchmarks, and introduced integrated "thinking" (extended chain-of-thought) as a first-class feature.
+The Gemini family is Google DeepMind's series of frontier multimodal models, spanning five generations (1.0 through 3.1) released between December 2023 and late 2025. Gemini is distinguished by two architectural commitments made from the outset: native multimodality (text, image, audio, and video processed through shared weights, not bolted-on adapters) and training on Google's custom TPU infrastructure via JAX and the Pathways system. Beginning with Gemini 1.5, the family adopted a confirmed sparse [[Mixture of Experts]] architecture. The naming convention organizes models into tiers — Ultra, Pro, Flash, Flash-Lite, Nano, and now Deep Think — encoding capability and deployment target. Gemini 2.5 introduced integrated "thinking"; Gemini 3 extends that split into a clearer family structure with generalist, efficient, and specialized deep-reasoning variants.
 
 ---
 
@@ -46,6 +46,11 @@ The Ultra tier was retired after 1.0 — subsequent generations folded the top-c
 | Gemini 2.0 Pro (Experimental) | Feb 2025 | 2M tokens | Text, image, audio, video | Best coding/complex prompts in 2.0 family |
 | Gemini 2.5 Pro | Mar 2025 | 1M tokens (2M upcoming) | Text, image, audio, video, code | Integrated thinking; SOTA coding and reasoning |
 | Gemini 2.5 Flash | May 2025 | 1M tokens | Text, image, audio, video, code | Thinking model at Flash price point |
+| Gemini 3 | 2025-11 | — | Multimodal | Full next generation; folds multimodality + reasoning + tool use together |
+| Gemini 3.1 Pro | 2025-2026 | — | Multimodal | Current flagship generalist tier |
+| Gemini 3 Flash | 2025-2026 | — | Multimodal | Current high-throughput tier |
+| Gemini 3.1 Flash-Lite | 2025-2026 | — | Multimodal | Current economical tier |
+| Gemini 3.1 Deep Think | 2025-2026 | — | Multimodal | Specialized reasoning tier |
 
 ---
 
@@ -148,6 +153,19 @@ Key specifications:
 - **Context window**: 1M tokens
 - **Benchmarks**: Global-MMLU-Lite 88.4%, AIME 2024 88.0%, GPQA 82.8%, MMMU 79.7%, FACTS Grounding 85.3%
 
+## Gemini 3 / 3.1 (November 2025 onward)
+
+Google introduced `Gemini 3` on **2025-11-18**. The family-level positioning is explicit: Gemini 3 combines Gemini 1's multimodality and long-context strengths with Gemini 2's thinking, reasoning, and tool-use trajectory. In other words, Gemini 3 is presented less as a radically new philosophy and more as a convergence generation that unifies Google's previous major lines of improvement.
+
+The current public lineup now highlights:
+
+- **Gemini 3.1 Pro** — flagship generalist tier
+- **Gemini 3 Flash** — fast production tier
+- **Gemini 3.1 Flash-Lite** — economical tier
+- **Gemini 3.1 Deep Think** — explicit reasoning-specialist tier
+
+The most important conceptual update is `Deep Think`: earlier Gemini releases treated thinking as a feature within Pro/Flash variants, while the current family makes specialized deep reasoning a first-class lineup branch.
+
 ---
 
 ## Architecture Notes
@@ -216,6 +234,7 @@ The table below assembles key reported scores. **Important caveat**: Google uses
 4. **Ultra's retirement**: Why was the Ultra tier discontinued after 1.0? The MoE transition in 1.5 likely enabled Pro to reach Ultra-equivalent quality at lower cost, but Google has not explained the tier decision explicitly.
 5. **Training data and benchmark contamination**: Gemini's training corpus beyond "web, books, code, images, audio, video" is not documented. Overlap with benchmark evaluation sets is therefore unverifiable — a persistent concern given the MMLU controversy.
 6. **Thinking training methodology**: Whether Gemini 2.5's thinking approach mirrors [[Reasoning Models]]' GRPO/RL-from-verifiable-rewards pattern (as in DeepSeek-R1) or uses a distinct Google-internal method is not fully disclosed in arXiv:2507.06261.
+7. **Gemini 3 architecture**: The source confirms the generation and product lineup, but not whether Gemini 3 changes the core MoE/long-context stack materially or mainly productizes it more clearly.
 
 ---
 
@@ -226,3 +245,4 @@ The table below assembles key reported scores. **Important caveat**: Google uses
 - `google-gemini25-techreport-2025` — Google DeepMind (2025). *Gemini 2.5: Pushing the Frontier with Advanced Reasoning, Multimodality, Long Context, and Next Generation Agentic Capabilities.* arXiv:2507.06261.
 - `google-gemini20-blog-2024` — Google Blog (December 2024). *Google introduces Gemini 2.0: A new AI model for the agentic era.*
 - `google-gemini25-blog-2025` — Google Blog (March 2025). *Gemini 2.5: Our newest Gemini model with thinking.*
+- `model-family-deltas-2026-04-12` — Update memo capturing Gemini 3 (2025-11-18) and the current 3.1 Pro / Flash / Flash-Lite / Deep Think lineup.

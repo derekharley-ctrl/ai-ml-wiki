@@ -5,7 +5,7 @@ tags: [lab, google, research]
 created: 2026-04-07
 updated: 2026-04-07
 sources: [vaswani-attention-2017]
-related: [[Transformer Architecture]], [[vaswani-attention-2017]], [[Ashish Vaswani]]
+related: [[Transformer Architecture]], [[vaswani-attention-2017]], [[Ashish Vaswani]], [[Google DeepMind]]
 status: stub
 ---
 

@@ -5,6 +5,49 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-04-12] lint | Remaining gaps fixed — 4 new pages, Deep Learning Revolution upgraded
+
+**Type:** lint
+**Pages created:** [[Google DeepMind]], [[Emergent Abilities]], [[BERT]]
+**Pages upgraded:** [[Deep Learning Revolution]] (stub → draft)
+**Pages updated:** [[index]] (103 pages)
+**Issues fixed:**
+- Created [[Google DeepMind]] org page (`draft`) — covers formation from Google Brain + DeepMind merger (April 2023), Demis Hassabis as CEO, the full contribution lineage from both predecessors (AlphaGo, AlphaFold, Chinchilla from DeepMind; Transformer, Word2Vec, TensorFlow, BERT from Google Brain), Gemini/Gemma family attribution, and Neel Nanda's interpretability team. Fixes the `[[Google DeepMind]]` broken wikilink in `google-brain.md` and resolves the organizational gap in model-family attribution.
+- Created [[Emergent Abilities]] concept page (`draft`) — covers the Wei et al. (2022) definition, the measurement-artifact critique (Schaeffer et al. 2023), mechanistic counterevidence from grokking and induction heads, the reconciliation (capability gradient smooth; task expression threshold-gated), and the safety relevance. Fixes broken `[[Emergent Abilities]]` wikilink in `scaling-laws.md`.
+- Created [[BERT]] concept page (`draft`) — covers bidirectionality vs. causal, MLM + NSP objectives, BERT-Base/Large specs, key variants (RoBERTa, DistilBERT, ALBERT, DeBERTa, Sentence-BERT), encoder vs. decoder comparison table, and role in the pre-train → fine-tune paradigm. Closes the long-standing BERT/encoder models gap.
+- Upgraded [[Deep Learning Revolution]] stub → `draft` — added full chronological narrative: AlexNet (2012) with 4 key innovations, Word2Vec (2013) and distributed representations, Bahdanau attention (2014), GANs (2014), ResNets (2015) with skip-connection explanation, AlphaGo (2016), and Transformer (2017). Added "Why This Era Matters" synthesis section settling the three foundational questions of the 1960s–2000s debate.
+**Remaining gaps:** None that can be addressed without new primary sources. All broken wikilinks resolved or have documented stubs.
+
+---
+
+## [2026-04-12] lint | Health check — 3 new pages, 1 stub updated
+
+**Type:** lint
+**Pages created:** [[Benchmarks Overview]], [[Andrew Ng]], [[RLAIF]]
+**Pages updated:** [[Mistral AI]] (cross-ref to [[Mistral Family]] added), [[index]] (99 pages)
+**Issues found and fixed:**
+- Created [[Benchmarks Overview]] — 9 broken wikilinks resolved; this hub was flagged in the previous two lints and is now a full `current`-status page covering benchmark taxonomy, failure modes, statistical rigor, and the full landscape (MMLU, GPQA, BIG-Bench, HumanEval, SWE-bench, AIME, ARC-AGI, IFEval, AlpacaEval).
+- Created [[RLAIF]] concept page — 2 broken refs in [[Constitutional AI]] and [[Alignment]] resolved; draft-status page covering how RLAIF fits in the alignment pipeline, the scalable oversight problem, and relationship to RLHF/DPO/CAI.
+- Created [[Andrew Ng]] people stub — 1 broken ref from [[DeepLearning.AI]] resolved; stub covering Google Brain co-founding, Coursera, DeepLearning.AI, Baidu.
+- Updated [[Mistral AI]] org stub: added cross-reference to [[Mistral Family]] model page (created 2026-04-12); added Mistral Large/Medium/Small/Magistral to key models list; updated sources frontmatter.
+**Remaining gaps (for future sessions):**
+- [[Google DeepMind]] org page — Google Brain merged into it (2023); Gemini/Gemma/Neel Nanda are all under this org; only 1 direct wikilink currently but the org is referenced by name in several pages.
+- [[Emergent Abilities]] concept stub — mentioned in scaling laws context; 1 broken ref.
+- [[Deep Learning Revolution]] stub — upgrade to draft when primary sources (Krizhevsky 2012 AlexNet, Mikolov 2013 Word2Vec, He 2015 ResNets) are ingested.
+- BERT/encoder models — flagged in previous lints; still no page.
+
+---
+
+## [2026-04-12] ingest | Model family deltas — GPT-5.4, Gemini 3, Llama 4, DeepSeek/Qwen/Gemma/Mistral/Grok
+
+**Type:** ingest
+**Source:** model-family-deltas-2026-04-12
+**Pages created:** [[model-family-deltas-2026-04-12]], [[DeepSeek Family]], [[Qwen Family]], [[Gemma Family]], [[Mistral Family]], [[Grok Family]]
+**Pages updated:** [[GPT Family (OpenAI)]], [[OpenAI o-series (Reasoning Models)]], [[Claude Family (Anthropic)]], [[Gemini Family (Google DeepMind)]], [[Llama Family]], [[overview]], [[index]]
+**Notes:** Batch-ingested the 2026-04-12 raw delta memo and used it as a model-family catch-up pass rather than a primary technical-source sweep. Major corrections: GPT family now extends to GPT-5 / GPT-5.4 (1,050,000-token context); o-series now includes o3-pro and a stronger convergence framing with GPT-5; Claude public-family snapshot updated to Haiku 4.5 / Sonnet 4.6 / Opus 4.6 with 1M beta context on top tiers; Gemini family extended to Gemini 3 / 3.1 and adds Deep Think as an explicit reasoning branch; Llama family corrected from "dense by design" to multimodal MoE with Llama 4. New family pages created where the wiki previously had structural gaps: DeepSeek, Qwen, Gemma, Mistral, and Grok. Existing raw source `sanderson-linear-algebra-2016` was recognized as already ingested and left untouched.
+
+---
+
 ## [2026-04-08] ingest | Frontier model pages: GPT Family, Gemini Family, OpenAI o-series
 
 **Type:** ingest
