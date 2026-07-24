@@ -124,6 +124,8 @@ Codex quantified the efficiency gain from domain-specific fine-tuning: GPT-J (6B
 - [[Scaling Laws]] — fine-tuning can be seen as domain-specific scaling; multiplier effect is a scaling law for adaptation
 - [[Retrieval-Augmented Generation]] — the main alternative to fine-tuning for knowledge injection
 - [[nanochat]] — `chat_sft.py` is a minimal, readable SFT implementation turning a base model into a chat model
+- [[Small Language Models]] — targeted SFT is the primary mechanism for specialising SLMs for agent tasks; fine-tuning narrows the gap with LLMs on specific invocation types
+- [[Tool Use / Function Calling]] — SFT on (prompt, tool call) pairs is how SLMs are trained to reliably select and format tool calls
 
 ## Open Questions
 

@@ -5,6 +5,16 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-07-24] ingest | belcak-slm-agents-2025 — NVIDIA Research on SLMs for agentic AI
+
+**Type:** ingest
+**Source:** belcak-slm-agents-2025 (arXiv:2506.02153v2, Belcak et al., NVIDIA Research, 2025)
+**Pages created:** [[belcak-slm-agents-2025]] (papers), [[Small Language Models]] (concept, draft), [[Tool Use / Function Calling]] (technique, draft)
+**Pages updated:** [[AI Agents]] (draft→current; added SLMs and Heterogeneous Systems section, updated Connections and Open Questions), [[Distillation]] (added SLM section and Connections entry), [[Inference]] (added SLM Inference Advantages section and Connections entry), [[Fine-Tuning]] (added SLM and Tool Use entries to Connections), [[index]] (113→116 pages, 37→38 sources)
+**Notes:** Paper's core argument — that SLMs are inherently more suitable than LLMs for most agentic invocations, not merely cheaper — directly challenges the LLM-first framing in [[AI Agents]] (previously based only on Raschka 2026). Key new concepts: heterogeneous model systems (route invocations to smallest capable model; deployment-level analogue of MoE), LLM-to-SLM conversion algorithm, and tool use at SLM scale. Human confirmed NVIDIA's hardware interests don't constitute a bias (they profit equally from LLM and SLM deployments). Discussion note: the SLM case is strongest for specialized, repetitive invocations; genuine complex planning still favours LLMs.
+
+---
+
 ## [2026-06-25] ingest | nanochat (Karpathy) — full-stack LLM training codebase
 
 **Type:** ingest

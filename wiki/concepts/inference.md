@@ -1,11 +1,11 @@
 ---
 title: "Inference"
 type: concept
-tags: [inference, serving, deployment, latency, throughput, kv-cache, autoregressive]
+tags: [inference, serving, deployment, latency, throughput, kv-cache, autoregressive, slm]
 created: 2026-06-02
-updated: 2026-06-02
-sources: []
-related: [[Quantization]], [[Context Window]], [[Transformer Architecture]], [[Embeddings]], [[Fine-Tuning]]
+updated: 2026-07-24
+sources: [belcak-slm-agents-2025]
+related: [[Quantization]], [[Context Window]], [[Transformer Architecture]], [[Embeddings]], [[Fine-Tuning]], [[Small Language Models]]
 status: draft
 ---
 
@@ -66,14 +66,29 @@ Architectural mitigations: [[Grouped-Query Attention]] (fewer KV heads), [[Multi
 
 **Continuous batching** (vLLM, TGI): streams new requests into active batches as slots free; the dominant production serving strategy. Eliminates idle GPU time between requests.
 
+## SLM Inference Advantages
+
+[[Small Language Models]] (SLMs, typically <7B parameters) offer substantially better inference economics than frontier LLMs across every dimension:
+
+| Metric | SLM vs. LLM | Why |
+|---|---|---|
+| **Latency** | 5–20× faster | Fewer parameters = fewer FLOPs per token |
+| **Throughput** | Higher req/s per GPU | Smaller KV cache footprint; more requests batched |
+| **Memory** | Fraction of cost | Model weights + KV cache both scale with parameter count |
+| **Energy** | Proportionally lower | Direct function of compute |
+| **Hardware tier** | Consumer GPU / on-device | 7B INT4 ≈ 3.5 GB; runs on a phone |
+
+For agentic pipelines (see [[AI Agents]]) that make many discrete model calls per task, these advantages compound: each individual invocation is cheaper, and the savings multiply across all invocations in the pipeline. Belcak et al. (2025) identify inference cost as the primary economic argument for [[Small Language Models]] in agentic systems.
+
 ## Connections
 
-- [[Quantisation]] — primary technique for reducing inference memory and cost
+- [[Quantization]] — primary technique for reducing inference memory and cost
 - [[Context Window]] — determines KV cache size and memory pressure
 - [[Embeddings]] — inference begins with token embedding lookup
 - [[Transformer Architecture]] — the computation being executed
 - [[Fine-Tuning]] — produces the weights used at inference time
 - [[Flash Attention]] — IO-aware attention that makes long-context inference tractable
+- [[Small Language Models]] — inference efficiency is SLMs' primary advantage; parameter count drives all the key metrics
 
 ## Open Questions
 

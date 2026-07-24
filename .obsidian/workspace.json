@@ -178,6 +178,11 @@
   },
   "active": "0f19760030f802ae",
   "lastOpenFiles": [
+    "wiki/techniques/tool-use-function-calling.md",
+    "wiki/concepts/small-language-models.md",
+    "wiki/papers/belcak-slm-agents-2025.md",
+    "raw/papers/belcak-slm-agents-2025.md",
+    "raw/articles/nvidia-slm-agents-2025.md",
     "Untitled",
     "wiki/outputs/primer-stage3-scale-training.md.tmp.73539.1775993480974",
     "wiki/concepts/bert.md",
@@ -202,17 +207,12 @@
     "raw/articles/model-family-deltas-2026-04-12.md",
     "raw/articles/ai-model-sources-list.md",
     "wiki/concepts/hybrid-architectures.md",
-    "raw/README.md",
-    "2026-04-12.md",
-    "wiki/models/openai-o-series.md",
-    "wiki/outputs/primer-stage6-interpretability.md",
     "wiki/papers/wolfe-eval-statistics-2026.md.tmp.30568.1775571722691",
     "wiki/index.md.tmp.92482.1775565245774",
     "wiki/overview.md.tmp.92482.1775565089492",
     "raw/articles/~$ Model Sources List.txt",
     "raw/articles/AI Model Sources List.txt",
     "outputs",
-    "wiki/outputs",
-    "wiki/history"
+    "wiki/outputs"
   ]
 }

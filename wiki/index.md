@@ -1,6 +1,6 @@
 # Wiki Index
 
-_Last updated: 2026-06-25 | Pages: 113 | Sources ingested: 37_
+_Last updated: 2026-07-24 | Pages: 116 | Sources ingested: 38_
 
 ---
 
@@ -28,6 +28,7 @@ _Last updated: 2026-06-25 | Pages: 113 | Sources ingested: 37_
 - [[Superposition]] — Neural networks representing more features than dimensions via near-orthogonal directions; polysemanticity; phase-change governed; geometric structure (polytopes).
 - [[Mixture of Experts]] — Sparse architecture replacing dense FFNs with routed expert networks; decouples parameter count from compute.
 - [[nanoGPT]] — Karpathy's minimal pretraining-only GPT codebase; predecessor to nanochat; root of the modded-nanoGPT speedrun lineage.
+- [[Small Language Models]] — Models small enough for consumer hardware or low-cost deployment; superior to LLMs for specialized, repetitive agent tasks; produced via distillation and PEFT.
 - [[Reasoning Models]] — LLMs trained with RL and verifiable rewards to produce extended chain-of-thought deliberation before answering; covers o1, DeepSeek-R1, GRPO, test-time compute scaling.
 - [[Retrieval-Augmented Generation]] — Architectural pattern combining parametric LLM knowledge with a dynamically retrieved non-parametric corpus; grounds generation, enables knowledge updates without retraining.
 - [[Reward Model]] — LM trained to predict scalar quality scores from human preference rankings; heart of the RLHF pipeline; primary target of reward hacking.
@@ -85,6 +86,7 @@ _Last updated: 2026-06-25 | Pages: 113 | Sources ingested: 37_
 - [[arc-prize-o3-2024]] — ARC Prize Foundation (2024). o3 ARC-AGI evaluation; 87.5% score ending four-year benchmark stagnation.
 - [[nanochat]] — Karpathy (2025). Minimal full-stack LLM codebase: tokenizer→pretrain→SFT→RL→eval→inference→chat UI; GPT-2 capability for ~$48; single `--depth` dial.
 - [[model-family-deltas-2026-04-12]] — Update memo (2026-04-12). Delta map for model-family pages: GPT-5.4, o3-pro, Claude 4.5/4.6, Gemini 3, Llama 4, DeepSeek family, and missing Qwen/Gemma/Mistral/Grok pages.
+- [[belcak-slm-agents-2025]] — Belcak et al. (2025). SLMs are more suitable than LLMs for most agentic invocations; heterogeneous systems pattern; LLM-to-SLM conversion algorithm.
 
 ## People
 - [[Andrej Karpathy]] — AI researcher/educator; founding member of OpenAI, ex-Tesla AI; author of nanoGPT and nanochat.
@@ -114,6 +116,7 @@ _Last updated: 2026-06-25 | Pages: 113 | Sources ingested: 37_
 - [[Proximal Policy Optimization (PPO)]] — On-policy actor-critic RL with clipped objective; Stage 3 of RLHF; increasingly replaced by DPO for alignment tasks.
 - [[QLoRA]] — LoRA + 4-bit NF4 base model quantization; fine-tune 65B on single 48GB GPU.
 - [[Statistical Evaluation]] — Rigorous stats for LLM benchmarks: SE, CIs, clustered errors, power analysis, CLT failure at n<100.
+- [[Tool Use / Function Calling]] — Model emits structured JSON calls to external functions; the mechanism that enables agents to act on real-world state; works at SLM scale with fine-tuning.
 
 ## Benchmarks
 - [[Benchmarks Overview]] — Hub page: the benchmark landscape, failure modes (saturation, contamination, protocol inconsistency), and what good evaluation looks like.

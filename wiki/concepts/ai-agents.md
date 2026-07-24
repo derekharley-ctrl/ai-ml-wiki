@@ -1,12 +1,12 @@
 ---
 title: "AI Agents"
 type: concept
-tags: [agents, rl, tool-use, context-management, coding-agent, harness]
+tags: [agents, rl, tool-use, context-management, coding-agent, harness, slm, heterogeneous-systems]
 created: 2026-04-07
-updated: 2026-04-07
-sources: [raschka-coding-agent-2026]
-related: [[Transformer Architecture]], [[RLHF]], [[Scaling Laws]], [[raschka-coding-agent-2026]]
-status: draft
+updated: 2026-07-24
+sources: [raschka-coding-agent-2026, belcak-slm-agents-2025]
+related: [[Transformer Architecture]], [[RLHF]], [[Scaling Laws]], [[Small Language Models]], [[Tool Use / Function Calling]]
+status: current
 ---
 
 ## Summary
@@ -41,6 +41,26 @@ An AI agent is a system that repeatedly calls a model inside an environment, mak
 - **Research agents** — Web search, document analysis, synthesis.
 - **Task/workflow agents** — Multi-step pipelines with human approval gates.
 
+## SLMs and Heterogeneous Systems
+
+The LLM-first framing above (Raschka 2026) treats the engine as a given large model and focuses on harness quality. NVIDIA Research (Belcak et al. 2025) challenges the engine assumption directly: for most agent invocations, large models are unnecessary.
+
+Agentic pipelines are not monolithic reasoning problems. They consist of many typed invocations — tool selection, data parsing, format conversion, routing decisions — the majority of which are **specialized and repetitive**. A small model fine-tuned for one of these invocation types outperforms a general LLM on that type, while being 10–100× cheaper and faster.
+
+The recommended production pattern is a **heterogeneous system**: route each invocation to the smallest capable model.
+
+```
+Agent harness
+├── Complex planning / novel reasoning  → LLM (genuinely needed)
+├── Tool selection (known tool set)     → SLM (fine-tuned)
+├── Data parsing                        → SLM (fine-tuned)
+└── Output formatting / routing         → SLM (fine-tuned)
+```
+
+This is the deployment-level analogue of [[Mixture of Experts]] inside a single model. The routing mechanism can be rule-based (zero added cost) or a small learned classifier.
+
+See [[Small Language Models]] for the full concept and [[belcak-slm-agents-2025]] for the conversion algorithm used to migrate existing LLM-based agents to this pattern.
+
 ## The Six Harness Components (Raschka 2026)
 
 1. **Live repo context** — Understand the workspace (file structure, git state, docs) before acting.
@@ -56,13 +76,16 @@ An AI agent is a system that repeatedly calls a model inside an environment, mak
 - [[Scaling Laws]] — Tension: scaling improves the engine (LLM), but harness quality is orthogonal to model size. A well-harnessed small model can outperform a poorly-harnessed large one.
 - [[SWE-bench]] — The primary benchmark for coding agent capability.
 - [[Transformer Architecture]] — The backbone model architecture inside most current agents.
+- [[Small Language Models]] — For specialized, repetitive agent invocations, fine-tuned SLMs are both more efficient and more suitable than general LLMs; heterogeneous systems combine both.
+- [[Tool Use / Function Calling]] — The core mechanism enabling agents to act on real-world state; works reliably at SLM scale with targeted fine-tuning.
 
 ## Open Questions
 
-- When does agent performance saturate with model scale? Does harness quality become more important than model size past a certain threshold?
+- For what fraction of production agent invocations does model scale genuinely matter vs. harness design? Belcak et al. (2025) suggest it is a small minority.
 - How should agents handle trust: approving sub-agent actions, validating tool outputs, detecting prompt injection from environment observations?
 - What is the right abstraction for multi-agent systems? Hierarchical? Peer-to-peer? Market-based?
 - Reasoning models (o1-style) produce long internal chains of thought — how does this interact with context management in harnesses?
+- What is the right routing mechanism for heterogeneous systems — rule-based vs. learned router, and how does it handle novel invocation types not seen at design time?
 
 ## Sources
 
