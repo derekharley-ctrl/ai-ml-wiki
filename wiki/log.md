@@ -5,6 +5,15 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-07-24] query | Agent pipeline design: the Code–SLM–LLM hierarchy
+
+**Type:** query
+**Pages created:** [[Agent Pipeline Design: The Code–SLM–LLM Hierarchy]] (outputs, current)
+**Pages updated:** [[index]] (116→117 pages)
+**Notes:** Query: are there steps in agentic pipelines that need neither an LLM nor an SLM — just code? Answer: yes, the majority. A three-tier hierarchy emerged: code (deterministic, free, no model) → SLM (variable-but-structured) → LLM (judgment only). Applied to both the coding agent and Morning Engine examples produced in the same session. Morning Engine revised breakdown: 2 LLM, 1 SLM, 12 CODE (80% pure code). Coding agent: 3 LLM, 4 SLM, 2 CODE. Key insight: in a well-designed operations pipeline, models only touch steps where human language must be understood or synthesised — everything else is I/O that code handles deterministically.
+
+---
+
 ## [2026-07-24] ingest | belcak-slm-agents-2025 — NVIDIA Research on SLMs for agentic AI
 
 **Type:** ingest

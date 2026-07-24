@@ -1,6 +1,6 @@
 # Wiki Index
 
-_Last updated: 2026-07-24 | Pages: 116 | Sources ingested: 38_
+_Last updated: 2026-07-24 | Pages: 117 | Sources ingested: 38_
 
 ---
 
@@ -141,6 +141,7 @@ _Last updated: 2026-07-24 | Pages: 116 | Sources ingested: 38_
 - [[Primer: Stage 4 — Alignment]] — Beginner primer: the alignment problem, SFT, reward models, RLHF, InstructGPT, Constitutional AI, and DPO explained for a complete novice.
 - [[Primer: Stage 5 — Modern Capabilities]] — Beginner primer: Mixture of Experts, Retrieval-Augmented Generation, reasoning models, and AI agents explained for a complete novice.
 - [[Primer: Stage 6 — Looking Inside the Black Box]] — Beginner primer: mechanistic interpretability, the circuits hypothesis, induction heads, superposition, and the safety motivation.
+- [[Agent Pipeline Design: The Code–SLM–LLM Hierarchy]] — The three-tier decision framework for agentic systems: code for deterministic steps, SLM for variable-but-structured tasks, LLM for judgment only.
 
 ---
 
