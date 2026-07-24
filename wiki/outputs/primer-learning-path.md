@@ -3,7 +3,7 @@ title: "Primer: Learning Path for Complete Beginners"
 type: output
 tags: [primer, beginner, learning-path, meta]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-04-12
 sources: [sanderson-linear-algebra-2016]
 related: [[Linear Algebra Foundations]], [[Transformer Architecture]], [[Attention Mechanism]], [[RLHF]], [[Reasoning Models]], [[Mechanistic Interpretability]]
 status: current
@@ -148,10 +148,21 @@ The hardest stage, mathematically. Mechanistic interpretability tries to reverse
 
 These pages don't fit neatly into one stage — dip into them whenever they become relevant:
 
-- **People:** [[Ashish Vaswani]], [[Noam Shazeer]], [[Chris Olah]], [[Neel Nanda]]
-- **Organizations:** [[Anthropic]], [[Google Brain]], [[Mistral AI]], [[DeepLearning.AI]]
-- **Benchmarks:** [[MMLU]], [[GPQA]], [[HumanEval]], [[SWE-bench]], [[BIG-Bench]]
-- **Specific models:** [[Llama Family]], [[DeepSeek-V3]], [[Mixtral 8x7B]], [[GPT-OSS 120B]]
+- **People:** [[Ashish Vaswani]], [[Noam Shazeer]], [[Chris Olah]], [[Neel Nanda]], [[Andrew Ng]]
+- **Organizations:** [[Anthropic]], [[Google Brain]], [[Google DeepMind]], [[Mistral AI]], [[DeepLearning.AI]]
+- **Benchmarks:** [[Benchmarks Overview]], [[MMLU]], [[GPQA]], [[HumanEval]], [[SWE-bench]], [[BIG-Bench]]
+- **Model families (for orientation — read when a model is mentioned):**
+  - [[GPT Family (OpenAI)]] — GPT-3 through GPT-5; the line that launched the current era
+  - [[OpenAI o-series (Reasoning Models)]] — o1 through o4-mini; OpenAI's dedicated reasoning branch
+  - [[Claude Family (Anthropic)]] — Haiku through Opus; Anthropic's frontier line
+  - [[Gemini Family (Google DeepMind)]] — Google's multimodal frontier family
+  - [[Llama Family]] — Meta's open-weight family; the most widely used open models
+  - [[DeepSeek Family]] — Chinese open-weight family; DeepSeek-R1 matches o1 at a fraction of the cost
+  - [[Mistral Family]] — French lab; efficient open-weight models including Mixtral
+  - [[Qwen Family]] — Alibaba's open family with switchable thinking modes
+  - [[Gemma Family]] — Google's small open-weight family for on-device use
+  - [[Grok Family]] — xAI's frontier family
+  - **Key individual models:** [[DeepSeek-V3]], [[Mixtral 8x7B]], [[Codex]], [[Switch Transformer]], [[GPT-OSS 120B]]
 
 ---
 

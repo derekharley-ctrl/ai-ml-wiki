@@ -3,7 +3,7 @@ title: "Fine-Tuning"
 type: technique
 tags: [fine-tuning, sft, peft, adaptation, training, lora]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-06-02
 sources: [hu-lora-2021, dettmers-qlora-2023, chen-codex-2021, ouyang-instructgpt-2022, touvron-llama2-2023]
 related: [[LoRA]], [[QLoRA]], [[RLHF]], [[Codex]], [[Llama Family]], [[Transformer Architecture]], [[Scaling Laws]], [[Reward Model]]
 status: current
@@ -57,6 +57,41 @@ Freeze base model weights; train only small, added modules. Primary methods:
 
 A multi-stage pipeline: SFT → reward model training → PPO optimization. See [[RLHF]] for full details. The additional stages teach the model to follow human preferences, not just imitate demonstrations. This is how ChatGPT, Claude, and InstructGPT differ from raw LLMs.
 
+## Compute & Memory Requirements
+
+Fine-tuning compute varies enormously by method — from datacenter-scale to consumer laptop.
+
+### Full fine-tuning
+- Requires the same GPU infrastructure as pre-training for large models: all weights must fit in VRAM plus optimizer states (~3× model weight memory for Adam in FP32).
+- Practical upper limit for individual researchers: ~7–13B models on multi-GPU setups with 80 GB cards.
+- Duration: hours to days rather than weeks, because fine-tuning datasets are small and learning rates are low.
+
+### SFT (instruction fine-tuning)
+- Same memory profile as full fine-tuning; often run on 8–64 A100/H100 GPUs.
+- Dataset sizes are small (13K–500K examples), so wall-clock time is short even at scale.
+- Large labs run SFT on full model weights; researchers typically use PEFT.
+
+### PEFT / LoRA
+- Freezes base model weights; trains only small rank-r matrices (~0.01–1% of parameters).
+- Memory: base model weights (read-only, can be quantized) + small adapter gradients.
+- **LoRA on 7B (FP16):** ~14 GB base + adapter gradients — fits single 24 GB GPU.
+- **LoRA on 13B (FP16):** ~26 GB — requires 2× 24 GB or 1× 80 GB GPU.
+- **QLoRA on 65B:** base in 4-bit NF4 (~33 GB) + adapters — fits single 48 GB GPU.
+
+### RLHF (SFT + reward model + PPO)
+- Most memory-intensive fine-tuning pipeline: requires simultaneous access to the policy model, reference model (for KL penalty), and reward model.
+- Full RLHF on a 7B model requires ~4× the single-model VRAM footprint.
+- DPO eliminates the reward model and PPO, reducing this to a single-model training loop comparable to SFT.
+
+### Rule of thumb
+
+| Method | 7B model | 70B model |
+|---|---|---|
+| Full fine-tuning | 4× A100 80 GB | 32+ A100 80 GB |
+| SFT | 4× A100 80 GB | 32+ A100 80 GB |
+| LoRA (FP16) | 1× RTX 4090 24 GB | 2× A100 80 GB |
+| QLoRA (INT4) | 1× RTX 3090 24 GB | 1× A100 80 GB |
+
 ## Fine-Tuning vs. Alternatives
 
 | Approach | When to use | Trade-off |
@@ -88,6 +123,7 @@ Codex quantified the efficiency gain from domain-specific fine-tuning: GPT-J (6B
 - [[Llama Family]] — released base + instruction-tuned variants; instruction-tuned uses SFT + RLHF
 - [[Scaling Laws]] — fine-tuning can be seen as domain-specific scaling; multiplier effect is a scaling law for adaptation
 - [[Retrieval-Augmented Generation]] — the main alternative to fine-tuning for knowledge injection
+- [[nanochat]] — `chat_sft.py` is a minimal, readable SFT implementation turning a base model into a chat model
 
 ## Open Questions
 

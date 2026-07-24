@@ -3,9 +3,9 @@ title: "Primer: Stage 2 — The Transformer Core"
 type: output
 tags: [primer, beginner, learning-path]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-04-12
 sources: [vaswani-attention-2017]
-related: [[Attention Mechanism]], [[Multi-Head Attention]], [[Positional Encoding]], [[Transformer Architecture]], [[vaswani-attention-2017]]
+related: [[Attention Mechanism]], [[Multi-Head Attention]], [[Positional Encoding]], [[Transformer Architecture]], [[BERT]], [[vaswani-attention-2017]]
 status: current
 ---
 
@@ -227,6 +227,7 @@ If you've followed this page, the following wiki articles are now accessible to 
 - [[Transformer Architecture]] — the full architectural diagram and its components
 - [[vaswani-attention-2017]] — the original 2017 paper; you can now read the abstract and the core sections meaningfully
 - [[Flash Attention]] — a crucial engineering improvement that makes attention much faster
+- [[BERT]] — Google's 2018 model that took the Transformer's encoder and pre-trained it bidirectionally; if GPT reads left-to-right, BERT reads both directions at once. Important historically and for understanding the encoder/decoder split.
 
 The next stage — [[Primer: Stage 3 — Scale and Training]] — explains how models like GPT-3 and Llama are trained, why bigger reliably gets better, and how you can adapt a large model to a specific task without retraining it from scratch.
 

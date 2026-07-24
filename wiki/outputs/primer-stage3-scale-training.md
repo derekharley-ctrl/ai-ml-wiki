@@ -3,9 +3,9 @@ title: "Primer: Stage 3 — Scale and Training"
 type: output
 tags: [primer, beginner, learning-path]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-04-12
 sources: [kaplan-scaling-laws-2020, hoffmann-chinchilla-2022, hu-lora-2021, dettmers-qlora-2023, touvron-llama2-2023, meta-llama3-blog-2024]
-related: [[Scaling Laws]], [[Embeddings]], [[Fine-Tuning]], [[LoRA]], [[QLoRA]], [[Llama Family]], [[kaplan-scaling-laws-2020]], [[hoffmann-chinchilla-2022]]
+related: [[Scaling Laws]], [[Emergent Abilities]], [[Embeddings]], [[Fine-Tuning]], [[LoRA]], [[QLoRA]], [[Llama Family]], [[kaplan-scaling-laws-2020]], [[hoffmann-chinchilla-2022]]
 status: current
 ---
 
@@ -71,6 +71,22 @@ DeepMind demonstrated this by training a 70B parameter model (called Chinchilla)
 The practical consequences were enormous. Every major lab had to reassess its strategy. The prevailing "go big, train short" approach was wrong. Since 2022, every serious model has been trained with Chinchilla scaling in mind.
 
 For current wiki coverage, see [[Scaling Laws]], [[kaplan-scaling-laws-2020]], and [[hoffmann-chinchilla-2022]].
+
+---
+
+## 3a. Emergent Abilities: When Scale Produces Surprises
+
+The scaling laws tell you that performance *on a given task* improves smoothly and predictably with scale. But something stranger also happens: entirely new capabilities appear suddenly, at specific scale thresholds.
+
+This is called **emergent abilities**. A model at 1 billion parameters might score essentially zero on multi-step arithmetic. A model at 10 billion parameters suddenly scores 80%. There was no gradual improvement — just nothing, then capability.
+
+This has been observed across dozens of tasks: solving analogy problems, writing code, answering questions in languages the model was barely exposed to. The jump is sharp enough to look like a phase transition.
+
+Why does this happen? Probably because some tasks require many sub-skills simultaneously, and all of them need to be above a threshold before the model can combine them. Below that threshold, the model has some of the pieces but not all — so performance is zero. Above it, everything clicks into place at once.
+
+The practical implication: **you cannot always predict what a larger model will be able to do.** Scaling laws tell you about average loss; they don't tell you about threshold-gated capabilities that haven't appeared yet. This has safety implications — a capability that didn't exist in the last model might appear in the next one.
+
+See [[Emergent Abilities]] for the research on this, including the debate about whether apparent phase transitions are genuine or artifacts of how benchmarks are measured.
 
 ---
 
@@ -210,6 +226,8 @@ Work through this checklist before reading Stage 4.
 - [ ] **Why next-token prediction produces general knowledge:** To predict text accurately across millions of diverse documents, the model must implicitly learn facts, syntax, logic, and reasoning patterns — not because anyone programmed these in, but because they are the regularities that make text predictable.
 
 - [ ] **Scaling laws:** Model performance follows predictable power-law relationships with model size, data size, and compute. Bigger is reliably better, and the improvement is predictable.
+
+- [ ] **Emergent abilities:** Some capabilities appear suddenly at scale thresholds rather than improving gradually. This means scaling produces surprises — capabilities that didn't exist in smaller models appear in larger ones without warning, with safety implications.
 
 - [ ] **The Chinchilla result:** The compute-optimal ratio is roughly 20 tokens of training data per parameter. Pre-2022 models were massively undertrained. Chinchilla 70B outperformed GPT-3 175B by training longer, not by being larger.
 

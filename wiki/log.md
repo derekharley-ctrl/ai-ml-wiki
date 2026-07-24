@@ -5,6 +5,34 @@ Parse with: `grep "^## \[" wiki/log.md | head -10`
 
 ---
 
+## [2026-06-25] ingest | nanochat (Karpathy) — full-stack LLM training codebase
+
+**Type:** ingest
+**Source:** karpathy-nanochat-2025
+**Pages created:** [[nanochat]] (papers), [[Andrej Karpathy]] (people, stub), [[nanoGPT]] (concept, stub), [[Muon Optimizer]] (technique, stub)
+**Pages updated:** [[Pre-Training]], [[Tokenization]], [[Fine-Tuning]], [[Scaling Laws]] (added nanochat to Connections; Scaling Laws gained a Connections section), [[index]] (109→113 pages, 36→37 sources)
+**Notes:** Human wants to understand and build from karpathy/nanochat. Wiki held zero coverage of nanochat, nanoGPT, Karpathy, or Muon — but strong adjacent coverage (transformer, tokenization, pre-training, fine-tuning, scaling laws, inference/KV cache, HumanEval, MMLU). Source captured from the GitHub README (file structure, speedrun leaderboard, precision model, philosophy). nanochat page mapped its 7 pipeline stages onto existing concept pages. Open items flagged for source-level verification: exact Muon variant + parameter-group split in optim.py, and the precise reward definition in chat_rl.py. nanochat/Muon post-date the wiki's primary knowledge cutoff; leaderboard figures noted as of capture date.
+
+---
+
+## [2026-06-02] query | Core ML lifecycle concepts — 6 new pages + Fine-Tuning updated
+
+**Type:** query
+**Source:** session-crash-course-2026-06-02 (conversational; no raw file)
+**Pages created:** [[Pre-Training]], [[Inference]], [[Quantization]], [[Distillation]], [[Context Window]], [[Tokenization]]
+**Pages updated:** [[Fine-Tuning]] (added Compute & Memory Requirements section)
+**Notes:** Human asked for a crash course on training, fine-tuning, inference, quantization, distillation, embeddings, context window, tokenization. Six new concept pages created covering all terms not previously in the wiki, each with compute & memory requirements integrated. Fine-Tuning page updated with a full compute/memory section (full fine-tuning, SFT, PEFT/LoRA, QLoRA, RLHF with GPU requirement tables). CUDA check: zero references anywhere in wiki or raw materials — gap flagged to human. Index updated to 109 pages.
+
+---
+
+## [2026-04-12] query | Primer learning path updated to reflect wiki growth
+
+**Type:** query
+**Pages touched:** [[Primer: Learning Path for Complete Beginners]], [[Primer: Stage 2 — The Transformer Core]], [[Primer: Stage 3 — Scale and Training]], [[Primer: Stage 4 — Alignment]], [[Primer: Stage 5 — Modern Capabilities]]
+**Notes:** Primer was written 2026-04-07 and hadn't been updated since. Added: Emergent Abilities section to Stage 3 (new section + checklist item); RLAIF paragraph to Stage 4 Constitutional AI section + Connections + checklist; BERT note to Stage 2 "What You Can Now Read"; Hybrid Architectures to Stage 5 Connections. Master learning path sidebar expanded: Andrew Ng and Google DeepMind added to People/Orgs; Benchmarks Overview added; model families sidebar replaced with full 10-family list.
+
+---
+
 ## [2026-04-12] lint | Remaining gaps fixed — 4 new pages, Deep Learning Revolution upgraded
 
 **Type:** lint

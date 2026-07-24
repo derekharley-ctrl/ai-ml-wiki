@@ -1,11 +1,17 @@
 # Wiki Index
 
-_Last updated: 2026-04-12 | Pages: 103 | Sources ingested: 36_
+_Last updated: 2026-06-25 | Pages: 113 | Sources ingested: 37_
 
 ---
 
 ## Concepts
 - [[AI Agents]] — Control loops wrapping LLMs with tools, memory, and context management; "context quality = model quality."
+- [[Context Window]] — The maximum tokens a model can process in one forward pass; binding constraint is O(n²) attention; KV cache grows linearly with length.
+- [[Distillation]] — Training a smaller student model to reproduce a larger teacher's output distributions; enables small models to punch far above their parameter count.
+- [[Inference]] — Using a frozen trained model to generate outputs; autoregressive decoding; key metrics are latency and throughput; KV cache is the dominant memory cost.
+- [[Pre-Training]] — Initial large-scale training from random weights on a massive corpus; the foundation for all downstream adaptation; most expensive stage by orders of magnitude.
+- [[Quantization]] — Reducing weight numerical precision (FP16 → INT8/INT4) to shrink memory and increase speed; primary technique for consumer-hardware deployment.
+- [[Tokenization]] — Converting raw text to subword token IDs via BPE; ~¾ of a word per token; tokenizer and model are inseparable; source of arithmetic and spelling failure modes.
 - [[BERT]] — Bidirectional Transformer encoder (Google, 2018); established pre-train → fine-tune paradigm in NLP; encoder-only branch of the Transformer family.
 - [[Emergent Abilities]] — Capabilities appearing only above a scale threshold; real phase-change vs. measurement-artifact debate; safety relevance.
 - [[RLAIF]] — Reinforcement Learning from AI Feedback; replaces human annotators with an AI judge; the labeling mechanism behind Constitutional AI.
@@ -21,6 +27,7 @@ _Last updated: 2026-04-12 | Pages: 103 | Sources ingested: 36_
 - [[Mechanistic Interpretability]] — Reverse-engineering the computations in neural networks; circuits program; superposition as the central obstacle; safety motivation.
 - [[Superposition]] — Neural networks representing more features than dimensions via near-orthogonal directions; polysemanticity; phase-change governed; geometric structure (polytopes).
 - [[Mixture of Experts]] — Sparse architecture replacing dense FFNs with routed expert networks; decouples parameter count from compute.
+- [[nanoGPT]] — Karpathy's minimal pretraining-only GPT codebase; predecessor to nanochat; root of the modded-nanoGPT speedrun lineage.
 - [[Reasoning Models]] — LLMs trained with RL and verifiable rewards to produce extended chain-of-thought deliberation before answering; covers o1, DeepSeek-R1, GRPO, test-time compute scaling.
 - [[Retrieval-Augmented Generation]] — Architectural pattern combining parametric LLM knowledge with a dynamically retrieved non-parametric corpus; grounds generation, enables knowledge updates without retraining.
 - [[Reward Model]] — LM trained to predict scalar quality scores from human preference rankings; heart of the RLHF pipeline; primary target of reward hacking.
@@ -76,9 +83,11 @@ _Last updated: 2026-04-12 | Pages: 103 | Sources ingested: 36_
 - [[openai-gpt4o-blog-2024]] — OpenAI (2024). Hello, GPT-4o. End-to-end multimodal training; 2× speed; 50% cost reduction vs GPT-4 Turbo.
 - [[openai-o1-system-card-2024]] — OpenAI (2024). o1 System Card. Extended CoT; AIME 74.4%; GPQA Diamond 78.1%; deliberative alignment; hidden reasoning analysis.
 - [[arc-prize-o3-2024]] — ARC Prize Foundation (2024). o3 ARC-AGI evaluation; 87.5% score ending four-year benchmark stagnation.
+- [[nanochat]] — Karpathy (2025). Minimal full-stack LLM codebase: tokenizer→pretrain→SFT→RL→eval→inference→chat UI; GPT-2 capability for ~$48; single `--depth` dial.
 - [[model-family-deltas-2026-04-12]] — Update memo (2026-04-12). Delta map for model-family pages: GPT-5.4, o3-pro, Claude 4.5/4.6, Gemini 3, Llama 4, DeepSeek family, and missing Qwen/Gemma/Mistral/Grok pages.
 
 ## People
+- [[Andrej Karpathy]] — AI researcher/educator; founding member of OpenAI, ex-Tesla AI; author of nanoGPT and nanochat.
 - [[Andrew Ng]] — Co-founder of Google Brain; founder of DeepLearning.AI and Coursera's ML specialization; key figure in AI education.
 - [[Ashish Vaswani]] — Lead author of "Attention Is All You Need"; co-inventor of the Transformer.
 - [[Chris Olah]] — Founded the circuits interpretability program (Distill 2020); leads Anthropic's Transformer Circuits Thread.
@@ -100,6 +109,7 @@ _Last updated: 2026-04-12 | Pages: 103 | Sources ingested: 36_
 - [[LoRA]] — Low-Rank Adaptation; freeze base model, train rank-r matrices; 10,000× fewer params than full fine-tuning.
 - [[Multi-Head Attention]] — H parallel attention heads; enables attending to different representation subspaces simultaneously.
 - [[Multi-Head Latent Attention]] — DeepSeek-V2/V3 variant; caches compressed latent instead of K/V; quality-preserving efficiency.
+- [[Muon Optimizer]] — Momentum-orthogonalized (Newton–Schulz) optimizer from the modded-nanoGPT speedruns; paired with AdamW in nanochat.
 - [[Positional Encoding]] — Injects sequence order into permutation-invariant attention; covers sinusoidal, RoPE, ALiBi.
 - [[Proximal Policy Optimization (PPO)]] — On-policy actor-critic RL with clipped objective; Stage 3 of RLHF; increasingly replaced by DPO for alignment tasks.
 - [[QLoRA]] — LoRA + 4-bit NF4 base model quantization; fine-tune 65B on single 48GB GPU.

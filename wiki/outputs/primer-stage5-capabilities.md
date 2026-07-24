@@ -3,7 +3,7 @@ title: "Primer: Stage 5 — Modern Capabilities"
 type: output
 tags: [primer, beginner, learning-path]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-04-12
 sources: []
 related: [[Mixture of Experts]], [[Expert Routing]], [[DeepSeek-V3]], [[Retrieval-Augmented Generation]], [[Reasoning Models]], [[AI Agents]], [[Transformer Architecture]]
 status: current
@@ -129,6 +129,7 @@ When something goes wrong in an LLM-powered system, the first place to look is t
 ## Connections
 
 - [[Mixture of Experts]] — The architecture that makes very large models economical to run.
+- [[Hybrid Architectures]] — Models like Jamba that interleave MoE layers with efficient state-space layers for O(n) cost with full-attention capability at key positions.
 - [[Expert Routing]] — How the router decides which experts process each token.
 - [[DeepSeek-V3]] — 671B total / 37B active MoE model; current state of the art in efficient frontier models.
 - [[Sparse Activation]] — The broader principle: don't activate parameters you don't need.

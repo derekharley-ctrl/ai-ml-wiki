@@ -3,9 +3,9 @@ title: "Primer: Stage 4 — Alignment"
 type: output
 tags: [primer, beginner, learning-path]
 created: 2026-04-07
-updated: 2026-04-07
+updated: 2026-04-12
 sources: []
-related: [[Alignment]], [[RLHF]], [[Reward Model]], [[Fine-Tuning]], [[InstructGPT]], [[Constitutional AI]], [[Direct Preference Optimization]]
+related: [[Alignment]], [[RLHF]], [[Reward Model]], [[Fine-Tuning]], [[InstructGPT]], [[Constitutional AI]], [[RLAIF]], [[Direct Preference Optimization]]
 status: current
 ---
 
@@ -127,6 +127,10 @@ This self-critique process generates the preference data that would otherwise re
 
 The result is a system that can be steered by updating the constitution — rather than by collecting more human ratings from scratch. It also reduces the amount of harmful content that human annotators have to read and judge. The full technique is covered in [[Constitutional AI]].
 
+This approach — where an AI model generates the preference labels instead of a human — has a name: **Reinforcement Learning from AI Feedback**, or **RLAIF**. Constitutional AI is Anthropic's specific implementation of RLAIF. The broader principle is now widely used: instead of paying human raters to compare thousands of response pairs, you use a capable model as the judge. This scales better and is cheaper, though it introduces a new question: does the AI judge share the same blind spots and biases as the model being trained?
+
+See [[RLAIF]] for coverage of how AI-generated feedback compares to human feedback across different tasks.
+
 ---
 
 ## DPO: The Simpler Alternative
@@ -162,6 +166,7 @@ This is why alignment is considered a research priority by labs like Anthropic. 
 - [[Reward Model]] — The trained judge at the heart of RLHF; also a potential target of manipulation.
 - [[InstructGPT]] — The proof of concept that RLHF-aligned small models beat large base models.
 - [[Constitutional AI]] — Anthropic's variant; self-critique replaces human pairwise labelling.
+- [[RLAIF]] — The general technique of using an AI judge to generate preference labels; Constitutional AI is one implementation.
 - [[Direct Preference Optimization]] — Simpler alternative to RLHF; trains directly on preference pairs.
 - [[Proximal Policy Optimization (PPO)]] — The RL algorithm used in the third stage of RLHF.
 - [[Reasoning Models]] — Alignment considerations apply to reasoning models too; DeepSeek-R1 exposes its chain of thought, which has alignment implications.
@@ -185,5 +190,6 @@ This is why alignment is considered a research priority by labs like Anthropic. 
 - [ ] The basic loop of RLHF: generate → score → update → repeat.
 - [ ] Why the InstructGPT result (1.3B beats 175B) was significant.
 - [ ] How Constitutional AI reduces reliance on human labellers.
+- [ ] What RLAIF is — using an AI model as the preference judge — and why it scales better than human labelling.
 - [ ] Why DPO is simpler than RLHF, and what it replaces.
 - [ ] Why alignment matters beyond making chatbots polite.

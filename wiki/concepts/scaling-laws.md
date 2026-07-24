@@ -75,6 +75,11 @@ Historical observation: researchers repeatedly predicted scaling would plateau (
 
 Chinchilla laws were derived for dense models. [[Mixture of Experts]] changes the parameter/compute tradeoff: a MoE model can have many more parameters than its active compute suggests, potentially allowing more "knowledge storage" without proportional training cost. Whether Chinchilla-style compute-optimal rules apply directly to MoE models is an open question — the token-per-parameter ratio may need recalibration.
 
+## Connections
+
+- [[nanochat]] — operationalizes compute-optimal scaling through a single `--depth` dial that derives all other hyperparameters; `runs/scaling_laws.sh` runs scaling experiments directly
+- [[Pre-Training]] — scaling laws govern how pre-training compute is allocated between parameters and tokens
+
 ## Open Questions
 
 - Do scaling laws hold indefinitely? Is there a capability wall?
